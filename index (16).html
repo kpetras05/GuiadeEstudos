@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guia de Estudos</title>
+<meta name="theme-color" content="#EAF3FC">
+<meta name="description" content="Plataforma pessoal de estudos para concurso público">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EAF3FC; --card:#FFFFFF; --ink:#1B2B44; --ink2:#46576F; --muted:#7D8DA4;
+  --line:#DCE6F2; --line2:#EEF3F9; --accent:#2D6CDF; --accent-soft:#E6EFFD;
+  --r:14px; --serif:'Lora',Georgia,'Times New Roman',serif;
+  --sans:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+a{color:var(--accent)}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;padding:28px 16px 20px;border-right:1px solid var(--line);overflow:auto;display:flex;flex-direction:column;gap:2px}
+.brand{font-family:var(--serif);font-size:21px;font-weight:600;padding:0 10px 20px;line-height:1.2}
+.brand small{display:block;font-family:var(--sans);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:4px}
+.nav a{display:flex;align-items:center;gap:11px;padding:8px 10px;border-radius:10px;color:var(--ink2);text-decoration:none;font-weight:500;font-size:14px}
+.nav a:hover{background:rgba(255,255,255,.55)}
+.nav a.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(27,43,68,.05)}
+.ic{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.side .sep{height:1px;background:var(--line);margin:10px 8px}
+.side .cta{margin:14px 6px 0}
+main{padding:44px 52px 90px;max-width:1280px;width:100%}
+@media (min-width:1400px){ .cal .d{min-height:96px} .year{grid-template-columns:repeat(5,minmax(0,1fr))} }
+.eyebrow{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-family:var(--serif);font-weight:600;font-size:34px;line-height:1.15;margin:6px 0 6px;letter-spacing:-.01em}
+h2{font-family:var(--serif);font-weight:600;font-size:20px;line-height:1.25;margin:0}
+.sub{color:var(--ink2);margin:0 0 28px;max-width:640px}
+.label{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px}
+.card.flat{background:transparent}
+.card-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.split-l{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.split-r{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+.stack{display:flex;flex-direction:column;gap:16px}
+.mt{margin-top:16px}.mt2{margin-top:28px}
+.stat .n{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.1}
+.stat .n.vazio{font-size:18px;color:var(--muted);font-family:var(--sans);font-weight:500;padding-top:8px}
+.stat .l{color:var(--muted);font-size:13px;margin-top:4px}
+.stat .n small{font-size:15px;color:var(--muted);font-family:var(--sans);font-weight:500}
+.stat .n.traco{color:var(--muted)}
+.sw{display:inline-block;width:11px;height:11px;border-radius:3px;flex:none;background:var(--line2)}
+.wks{display:flex;gap:4px;margin:2px 0 8px}
+.wk{display:block;width:22px;height:14px;border-radius:4px;background:var(--line2)}
+.muted{color:var(--muted)}.small{font-size:13px}.ink2{color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 15px;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:#C5D4E6}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{filter:brightness(.95)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--ink2)}
+.btn.ghost:hover{background:rgba(255,255,255,.6)}
+.btn.sm{padding:6px 11px;font-size:13px;border-radius:9px}
+.btn.lg{padding:13px 22px;font-size:15px;border-radius:12px}
+.btn.block{width:100%}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);font-weight:600;cursor:pointer;font-size:inherit}
+.x{background:none;border:0;color:var(--muted);cursor:pointer;font-size:18px;line-height:1;padding:2px 6px;border-radius:6px}
+.x:hover{background:var(--line2);color:var(--ink)}
+input,select,textarea{font:inherit;color:inherit;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;width:100%;min-width:0}
+textarea{resize:vertical;min-height:90px;line-height:1.45}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--accent)}
+.field{display:flex;flex-direction:column;gap:6px}
+.field>label,.flabel{font-size:13px;font-weight:600;color:var(--ink2)}
+.hint{font-size:12.5px;color:var(--muted)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row.between{justify-content:space-between}
+.row.top{align-items:flex-start}
+.grow{flex:1;min-width:0}
+.list>.item{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line2)}
+.list>.item:first-child{border-top:0;padding-top:2px}
+.item .t{font-weight:600}
+.item .s{font-size:13px;color:var(--muted)}
+.time{font-variant-numeric:tabular-nums;font-size:13px;color:var(--ink2);min-width:92px}
+.tag{display:inline-flex;align-items:center;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--ink2);white-space:nowrap;background:#fff}
+.tag.acc{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+.tag.solid{background:var(--ink);border-color:var(--ink);color:#fff}
+.tag.est{border-style:dashed;color:var(--muted)}
+.empty{color:var(--muted);font-size:14px;padding:20px;border:1px dashed var(--line);border-radius:12px;text-align:center;background:rgba(255,255,255,.5)}
+.empty b{color:var(--ink2);font-weight:600}
+.bar{height:6px;background:var(--line2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;flex-wrap:nowrap}
+.seg button{border:0;background:transparent;padding:6px 11px;font-size:12.5px;font-weight:600;color:var(--ink2);cursor:pointer;border-left:1px solid var(--line);white-space:nowrap}
+.seg button:first-child{border-left:0}
+.seg button.on{background:var(--accent);color:#fff}
+.notice{border:1px solid var(--accent);background:var(--accent-soft);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--ink)}
+.notice .row{margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:0 10px 10px 0;border-bottom:1px solid var(--line)}
+td{padding:11px 10px 11px 0;border-bottom:1px solid var(--line2);vertical-align:top}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .wd{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;text-align:center;padding-bottom:4px}
+.cal .d{background:#fff;border:1px solid var(--line);border-radius:10px;min-height:78px;padding:7px 8px;cursor:pointer;display:flex;flex-direction:column;gap:3px;text-align:left}
+.cal .d.out{background:transparent;border-color:transparent;cursor:default}
+.cal .d .dn{font-weight:600;font-size:13px}
+.cal .d.hoje .dn{color:var(--accent)}
+.cal .d.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.cal .d.past{background:rgba(255,255,255,.55)}
+.cal .d .mi{font-size:11px;color:var(--muted);line-height:1.3}
+.cal .d .mi b{color:var(--ink2);font-weight:600}
+.cal .d .mi.lb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink2)}
+.cal .d .mi.cp{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--accent)}
+.timeline .item{align-items:flex-start}
+.kind{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.year{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.mon{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;min-height:120px;text-align:left;cursor:pointer;display:block;width:100%}
+.mon.sel{box-shadow:0 0 0 2px var(--accent)}
+.mon.cur{border-color:var(--accent)}
+.mon h3{font-family:var(--serif);font-size:16px;margin:0 0 8px;font-weight:600}
+.fase{display:block;font-size:12px;font-weight:600;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:3px 7px;margin-bottom:4px}
+.ev{font-size:12px;color:var(--ink2);margin-top:4px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.topic{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line2)}
+.topic .tt{flex:1;min-width:0;font-size:14px}
+.mat-h{display:flex;align-items:center;gap:12px;cursor:pointer}
+.chev{transition:transform .15s;color:var(--muted)}
+.open .chev{transform:rotate(90deg)}
+.pill-choice{display:flex;gap:8px;flex-wrap:wrap}
+.pill-choice label{border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:14px;background:#fff;display:flex;gap:8px;align-items:center}
+.pill-choice input{display:none}
+.pill-choice label:has(input:checked){border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+.choice{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;background:#fff}
+.choice:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.clock{font-family:var(--serif);font-size:56px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.01em;line-height:1}
+.steps label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line2);font-size:14px}
+.steps label:first-child{border-top:0}
+.steps input:checked+span{color:var(--muted);text-decoration:line-through}
+.rot-row{display:grid;grid-template-columns:88px 88px minmax(0,1fr) auto auto;gap:8px;align-items:center;margin-bottom:8px}
+.rot-row input[type=time]{padding:8px 6px}
+.warn{font-size:12.5px;color:var(--accent);font-weight:600}
+.bottom{display:none}
+#modal .ov{position:fixed;inset:0;background:rgba(27,43,68,.28);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+#modal .box{background:#fff;border-radius:16px;max-width:460px;width:100%;padding:24px;border:1px solid var(--line)}
+#modal .box.wide{max-width:620px}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+#toast div{background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;font-weight:500;max-width:90vw}
+.sheet-ov{position:fixed;inset:0;background:rgba(27,43,68,.28);z-index:40}
+.sheet{position:fixed;left:0;right:0;bottom:0;background:#fff;border-radius:18px 18px 0 0;padding:10px 14px calc(18px + env(safe-area-inset-bottom));z-index:41;max-height:80vh;overflow:auto}
+.sheet .grab{width:40px;height:4px;border-radius:4px;background:var(--line);margin:4px auto 12px}
+.sheet a{display:flex;gap:12px;align-items:center;padding:13px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:500}
+.sheet a.on{background:var(--accent-soft);color:var(--accent)}
+details summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:13px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+.hide{display:none!important}
+@media (max-width:1100px){ .g4{grid-template-columns:repeat(2,minmax(0,1fr))} .year{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:860px){
+  .topic{flex-wrap:wrap}
+  .topic .tt{flex-basis:100%}
+  .app{grid-template-columns:minmax(0,1fr)}
+  .side{display:none}
+  main{padding:26px 16px calc(104px + env(safe-area-inset-bottom))}
+  h1{font-size:28px}
+  .sub{margin-bottom:22px}
+  .g2,.g3,.split-l,.split-r{grid-template-columns:minmax(0,1fr)}
+  .card-h .row{flex-wrap:wrap}
+  .seg{flex-wrap:wrap}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card{padding:18px}
+  .year{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cal{gap:3px}
+  .cal .d{min-height:54px;padding:5px;border-radius:8px}
+  .cal .d .mi{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cal .d .mi.opt{display:none}
+  .rot-row{grid-template-columns:1fr 1fr;}
+  .rot-row .ra{grid-column:1 / -1}
+  .stat .n{font-size:26px}
+  .bottom{display:grid;grid-template-columns:repeat(5,1fr);align-items:end;position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:30}
+  .bottom a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:600;color:var(--muted);text-decoration:none;padding:6px 0}
+  .bottom a.on{color:var(--accent)}
+  .bottom a .ic{width:21px;height:21px}
+  .bottom .study{color:var(--ink)}
+  .bottom .study span.c{width:52px;height:52px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;margin-top:-22px;border:4px solid var(--bg)}
+  .bottom .study .ic{fill:#fff;stroke:#fff}
+  #toast{bottom:calc(92px + env(safe-area-inset-bottom))}
+  #modal .ov{align-items:flex-end;padding:0}
+  #modal .box{border-radius:18px 18px 0 0;max-width:none;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+  .hide-m{display:none!important}
+}
+@media (min-width:861px){ .only-m{display:none!important} }
+@media print{ .side,.bottom{display:none} .app{display:block} }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" aria-label="Menu">
+    <div class="brand"><small>Guia de Estudos</small><span id="brandSub">Concurso público</span></div>
+    <nav class="nav" id="sideNav"></nav>
+    <a class="btn primary cta" href="#estudar">Estudar agora</a>
+  </aside>
+  <main id="main" tabindex="-1"></main>
+</div>
+<nav class="bottom" id="bottomNav" aria-label="Menu inferior"></nav>
+<div id="sheet"></div>
+<div id="modal"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="fileRestore" accept="application/json,.json" class="hide">
+<input type="file" id="fileIcs" accept=".ics,text/calendar" class="hide">
+
+<script>
+'use strict';
+/* =========================================================
+   Utilidades
+   ========================================================= */
+const KEY = 'guia-estudos-v1';
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const num = v => { const n = parseFloat(String(v).replace(',', '.')); return isFinite(n) ? n : 0; };
+
+const D = {
+  now: () => (window.__AGORA__ ? new Date(window.__AGORA__) : new Date()),
+  today() { return D.fmt(D.now()); },
+  fmt(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); },
+  parse(s) { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d || 1); },
+  add(s, n) { const d = D.parse(s); d.setDate(d.getDate() + n); return D.fmt(d); },
+  dow(s) { return D.parse(s).getDay(); },
+  diff(a, b) { return Math.round((D.parse(b) - D.parse(a)) / 864e5); },
+  br(s) { if (!s) return ''; const [y, m, d] = s.split('-'); return d + '/' + m + '/' + y; },
+  curto(s) { const [, m, d] = s.split('-'); return d + '/' + m; },
+  longo(s) { const d = D.parse(s); return DIAS_L[d.getDay()] + ', ' + d.getDate() + ' de ' + MESES_L[d.getMonth()]; },
+};
+const DIAS = ['dom','seg','ter','qua','qui','sex','sáb'];
+const DIAS_L = ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+const MESES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const MESES_L = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const tm = s => { if (!s) return null; const [h, m] = s.split(':').map(Number); return h * 60 + (m || 0); };
+const hm = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+const dur = m => { m = Math.round(m); if (m < 60) return m + ' min'; const h = Math.floor(m / 60), r = m % 60; return h + 'h' + (r ? String(r).padStart(2, '0') : ''); };
+const pct = (a, b) => b ? Math.round(a / b * 100) : null;
+const sum = a => a.reduce((x, y) => x + y, 0);
+
+// Intervalos [início, fim] em minutos
+const Iv = {
+  merge(list) {
+    const a = list.filter(([s, e]) => e > s).map(x => x.slice()).sort((x, y) => x[0] - y[0]);
+    const out = [];
+    for (const it of a) { const l = out[out.length - 1]; if (l && it[0] <= l[1]) l[1] = Math.max(l[1], it[1]); else out.push(it); }
+    return out;
+  },
+  subtract(list, [cs, ce]) {
+    const out = [];
+    for (const [s, e] of list) {
+      if (ce <= s || cs >= e) { out.push([s, e]); continue; }
+      if (cs > s) out.push([s, cs]);
+      if (ce < e) out.push([ce, e]);
+    }
+    return out;
+  },
+  consume(list, min) {
+    const out = [];
+    for (const [s, e] of list) {
+      if (min <= 0) { out.push([s, e]); continue; }
+      const l = e - s;
+      if (l <= min) { min -= l; continue; }
+      out.push([s + min, e]); min = 0;
+    }
+    return out;
+  },
+  total(list) { return sum(list.map(([s, e]) => e - s)); },
+};
+
+/* =========================================================
+   Estado e persistência
+   ========================================================= */
+function novoEstado() {
+  return {
+    versao: 1,
+    perfil: { nome: '', concursos: '', banca: '', trabalho: '', horasDia: '' },
+    metaAcertos: null,
+    rotina: { util: [], sabado: [], domingo: [], descanso: [], bloco: 50, revisao: 20, intervalo: 10, manutencao: 40, priorizarComum: false, passos: [] },
+    modos: {}, autorizacoes: {}, compromissos: [], habitos: {}, previsto: {}, metaTipo: null,
+    editais: [], editalAtivo: null,
+    sessoes: [], revisoes: [], erros: [], cards: [], fases: [],
+    snap: null, aviso: null, ultimoBackup: null, timer: null,
+  };
+}
+function normalizar(d) {
+  const b = novoEstado();
+  const s = Object.assign(b, d || {});
+  s.perfil = Object.assign(novoEstado().perfil, s.perfil || {});
+  s.rotina = Object.assign(novoEstado().rotina, s.rotina || {});
+  for (const k of ['util','sabado','domingo','descanso','passos']) if (!Array.isArray(s.rotina[k])) s.rotina[k] = [];
+  for (const k of ['compromissos','editais','sessoes','revisoes','erros','cards','fases']) if (!Array.isArray(s[k])) s[k] = [];
+  s.rotina.passos = s.rotina.passos.map(p => typeof p === 'string' ? { t: p, min: '' } : p);
+  for (const e of s.erros) if (!e.caixa) e.caixa = 'naosabia';
+  for (const k of ['modos','autorizacoes','habitos','previsto']) if (!s[k] || typeof s[k] !== 'object') s[k] = {};
+  return s;
+}
+let S;
+let REV = 0;
+function carregar() {
+  try { S = normalizar(JSON.parse(localStorage.getItem(KEY) || 'null')); }
+  catch (e) { S = novoEstado(); toast('Não foi possível ler os dados salvos.'); }
+}
+function salvar() {
+  REV++;
+  try { localStorage.setItem(KEY, JSON.stringify(S)); return true; }
+  catch (e) { toast('Erro ao salvar: o armazenamento do navegador está cheio ou bloqueado. Baixe um backup.'); return false; }
+}
+function mudar(fn, opts = {}) { fn(S); salvar(); if (!opts.semRender) render(); }
+
+/* Índice de tópicos */
+function achar(topicoId) {
+  for (const e of S.editais) for (const m of e.materias) for (const t of m.topicos) if (t.id === topicoId) return { e, m, t };
+  return null;
+}
+function acharMat(materiaId) {
+  for (const e of S.editais) for (const m of e.materias) if (m.id === materiaId) return { e, m };
+  return null;
+}
+const ativo = () => S.editais.find(e => e.id === S.editalAtivo) || null;
+const nomeMat = id => (acharMat(id) || {}).m?.nome || 'Matéria removida';
+const nomeTop = id => (achar(id) || {}).t?.titulo || '';
+
+/* =========================================================
+   Revisões D+1, D+7, D+30
+   ========================================================= */
+const INTERVALOS = [['D+1', 1], ['D+7', 7], ['D+30', 30]];
+function criarRevisoes(e, m, t, data) {
+  if (S.revisoes.some(r => r.topicoId === t.id)) return;
+  for (const [tipo, n] of INTERVALOS) S.revisoes.push({ id: uid(), editalId: e.id, materiaId: m.id, topicoId: t.id, tipo, base: data, data: D.add(data, n), feita: false, feitaEm: null });
+}
+function definirEstado(topicoId, novo, data = D.today()) {
+  const f = achar(topicoId); if (!f) return;
+  const { e, m, t } = f;
+  t.estado = novo;
+  if (novo >= 1 && !t.estudadoEm) { t.estudadoEm = data; criarRevisoes(e, m, t, data); }
+  if (novo === 0) { t.estudadoEm = null; S.revisoes = S.revisoes.filter(r => !(r.topicoId === t.id && !r.feita)); }
+}
+function concluirRevisao(revId, data = D.today()) {
+  const r = S.revisoes.find(x => x.id === revId); if (!r) return;
+  r.feita = true; r.feitaEm = data;
+  const f = achar(r.topicoId); if (f && (f.t.estado || 0) < 2) f.t.estado = 2;
+}
+
+/* =========================================================
+   Planejador
+   ========================================================= */
+const MODOS = { integral: 'Integral', reduzido: 'Reduzido', manutencao: 'Manutenção', descanso: 'Descanso' };
+const MODOS_D = {
+  integral: 'Usa toda a janela de estudo da rotina.',
+  reduzido: 'Usa metade da janela de estudo.',
+  manutencao: 'Só revisões, até o limite de manutenção da rotina.',
+  descanso: 'Nada é planejado neste dia.',
+};
+const Planner = {
+  tipoDia(date) { const w = D.dow(date); return w === 0 ? 'domingo' : w === 6 ? 'sabado' : 'util'; },
+  modo(S, date) {
+    if (S.modos[date]) return S.modos[date];
+    if ((S.rotina.descanso || []).includes(D.dow(date))) return 'descanso';
+    return 'integral';
+  },
+  janelas(S, date) {
+    return Iv.merge((S.rotina[this.tipoDia(date)] || [])
+      .filter(r => r.estudo && r.inicio && r.fim && tm(r.fim) > tm(r.inicio))
+      .map(r => [tm(r.inicio), tm(r.fim)]));
+  },
+  livres(S, date, hoje) {
+    const modo = this.modo(S, date);
+    const jan = this.janelas(S, date);
+    const base = Iv.total(jan);
+    const comps = S.compromissos.filter(c => c.data === date);
+    const info = { modo, base, ints: [], cap: 0, extra: S.autorizacoes[date] || 0, comps, usado: 0, semJanela: !jan.length };
+    if (modo === 'descanso') return info;
+    if (comps.some(c => c.diaInteiro)) { info.bloqueado = true; return info; }
+    let ints = jan;
+    if (modo === 'reduzido') {
+      let keep = Math.floor(base / 2);
+      ints = ints.map(([s, e]) => { const l = Math.min(e - s, keep); keep -= l; return [s, s + l]; }).filter(([s, e]) => e > s);
+    }
+    if (modo === 'manutencao') {
+      let keep = clamp(num(S.rotina.manutencao) || 40, 5, 600);
+      ints = ints.map(([s, e]) => { const l = Math.min(e - s, keep); keep -= l; return [s, s + l]; }).filter(([s, e]) => e > s);
+    }
+    if (info.extra > 0 && ints.length) {
+      const end = ints[ints.length - 1][1];
+      ints = Iv.merge([...ints, [end, Math.min(end + info.extra, 24 * 60)]]);
+    }
+    for (const c of comps) if (c.inicio && c.fim && tm(c.fim) > tm(c.inicio)) ints = Iv.subtract(ints, [tm(c.inicio), tm(c.fim)]);
+    if (date === hoje) {
+      info.usado = sum(S.sessoes.filter(s => s.data === date).map(s => num(s.minutos)));
+      ints = Iv.consume(ints, info.usado);
+    }
+    info.ints = ints; info.cap = Iv.total(ints);
+    return info;
+  },
+  fila(ed, S) {
+    if (!ed) return [];
+    const outros = (S && S.rotina.priorizarComum) ? S.editais.filter(o => o.id !== ed.id) : [];
+    if (outros.length) {
+      const nivel = m => { const k = normMat(m.nome); const n = outros.filter(o => o.materias.some(x => normMat(x.nome) === k)).length; return n === outros.length ? 0 : n > 0 ? 1 : 2; };
+      return [0, 1, 2].flatMap(nv => this._rr(ed.materias.filter(m => nivel(m) === nv)));
+    }
+    return this._rr(ed.materias);
+  },
+  _rr(materias) {
+    const ativos = materias.map(m => ({ m, list: m.topicos.filter(t => !(t.estado > 0)), i: 0, peso: Math.max(0.1, num(m.peso) || 1), cred: 0 })).filter(a => a.list.length);
+    const out = [];
+    while (ativos.length) {
+      const W = sum(ativos.map(a => a.peso));
+      let best = null;
+      for (const a of ativos) { a.cred += a.peso; if (!best || a.cred > best.cred) best = a; }
+      best.cred -= W;
+      out.push({ mat: best.m, top: best.list[best.i++] });
+      if (best.i >= best.list.length) ativos.splice(ativos.indexOf(best), 1);
+    }
+    return out;
+  },
+  gerar(S, hoje, minDias = 120) {
+    const ed = ativo();
+    const R = S.rotina;
+    const bloco = clamp(num(R.bloco) || 50, 10, 300), revMin = clamp(num(R.revisao) || 20, 5, 120), gap = clamp(num(R.intervalo), 0, 60);
+    const topIds = new Set(); for (const e of S.editais) for (const m of e.materias) for (const t of m.topicos) topIds.add(t.id);
+    let pool = S.revisoes.filter(r => !r.feita && topIds.has(r.topicoId))
+      .map(r => ({ key: 'r:' + r.id, revId: r.id, data: r.data, rtipo: r.tipo, topicoId: r.topicoId, materiaId: r.materiaId, editalId: r.editalId }));
+    const fila = this.fila(ed, S);
+    let fi = 0, fim = null;
+    const dias = {};
+    let i = 0;
+    const limite = 730;
+    while (i < limite) {
+      const d = D.add(hoje, i);
+      if (i >= minDias && fi >= fila.length && i > 0 && (fim === null || D.diff(fim, d) > 31)) break;
+      const L = this.livres(S, d, hoje);
+      const slots = L.ints.map(([s, e]) => ({ e, cur: s }));
+      const place = min => { for (const sl of slots) if (sl.e - sl.cur >= min) { const s = sl.cur; sl.cur = s + min + gap; return [s, s + min]; } return null; };
+      const itens = [];
+      pool.sort((a, b) => (a.data < b.data ? -1 : a.data > b.data ? 1 : 0));
+      let nao = 0;
+      for (const r of pool) {
+        if (r.data > d || r.placed) continue;
+        const t = place(revMin);
+        if (t) { r.placed = true; itens.push({ ...r, tipo: 'revisao', inicio: t[0], fim: t[1], min: revMin, atraso: D.diff(r.data, d) }); }
+        else nao++;
+      }
+      pool = pool.filter(r => !r.placed);
+      if (L.modo !== 'manutencao' && ed) {
+        while (fi < fila.length) {
+          const t = place(bloco); if (!t) break;
+          const q = fila[fi++];
+          itens.push({ key: 'e:' + q.top.id, tipo: 'estudo', topicoId: q.top.id, materiaId: q.mat.id, editalId: ed.id, inicio: t[0], fim: t[1], min: bloco });
+          for (const [tp, n] of INTERVALOS) pool.push({ key: 'v:' + q.top.id + ':' + tp, prevista: true, data: D.add(d, n), rtipo: tp, topicoId: q.top.id, materiaId: q.mat.id, editalId: ed.id });
+          fim = d;
+        }
+      }
+      itens.sort((a, b) => a.inicio - b.inicio);
+      const livre = sum(slots.map(s => Math.max(0, s.e - s.cur)));
+      dias[d] = { ...L, itens, naoCouberam: nao, minNaoCouberam: nao * revMin, planejado: sum(itens.map(x => x.min)), livre };
+      i++;
+    }
+    const ultimo = D.add(hoje, i - 1);
+    return { dias, total: fila.length, restantes: fila.length - fi, fim, ultimo, bloco, revMin };
+  },
+};
+let _plano = null;
+function plano() {
+  const hoje = D.today();
+  if (!_plano || _plano.rev !== REV || _plano.hoje !== hoje) _plano = { rev: REV, hoje, p: Planner.gerar(S, hoje) };
+  return _plano.p;
+}
+function feito(key) {
+  if (key.startsWith('e:')) { const f = achar(key.slice(2)); return !f || f.t.estado > 0; }
+  if (key.startsWith('r:')) { const r = S.revisoes.find(x => x.id === key.slice(2)); return !r || r.feita; }
+  return true;
+}
+function verificarDiaPerdido() {
+  const hoje = D.today(), sn = S.snap;
+  if (sn && sn.data < hoje) {
+    const faltas = (sn.keys || []).filter(k => !feito(k));
+    if (faltas.length) S.aviso = { desde: sn.data, n: faltas.length };
+    S.snap = null; salvar();
+  }
+}
+function atualizarSnap() {
+  const hoje = D.today(); const d = plano().dias[hoje]; if (!d) return;
+  const keys = d.itens.filter(x => !x.prevista).map(x => x.key);
+  if (S.previsto[hoje] === undefined && (d.planejado || d.usado)) { S.previsto[hoje] = d.planejado + d.usado; S.snap = null; }
+  const atual = S.snap && S.snap.data === hoje ? S.snap.keys.join() : null;
+  if (atual !== keys.join()) { S.snap = { data: hoje, keys }; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+}
+
+/* =========================================================
+   Desempenho (só com o que foi registrado)
+   ========================================================= */
+function desempenho(filtro = () => true) {
+  const ss = S.sessoes.filter(filtro);
+  const q = sum(ss.map(s => num(s.questoes))), a = sum(ss.map(s => num(s.acertos))), br = sum(ss.map(s => num(s.branco)));
+  const er = Math.max(0, q - a - br);
+  return { min: sum(ss.map(s => num(s.minutos))), q, a, er, br, pct: pct(a, q), liq: q ? Math.round((a - er) / q * 100) : null, n: ss.length };
+}
+function progressoEdital(ed) {
+  if (!ed) return null;
+  const ts = ed.materias.flatMap(m => m.topicos);
+  return { total: ts.length, vistos: ts.filter(t => t.estado > 0).length, rev: ts.filter(t => t.estado >= 2).length, dom: ts.filter(t => t.estado >= 3).length };
+}
+function proximaProva(ed) {
+  if (!ed) return null;
+  const hoje = D.today();
+  const fut = (ed.datas || []).filter(d => d.data && d.data >= hoje).sort((a, b) => a.data < b.data ? -1 : 1);
+  return fut.find(d => /prova/i.test(d.rotulo)) || null;
+}
+
+/* =========================================================
+   Importação de edital
+   ========================================================= */
+const Importer = {
+  pdfjsUrl: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+  workerUrl: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',
+  carregarPDFJS() {
+    if (window.pdfjsLib) return Promise.resolve();
+    return new Promise((ok, falha) => {
+      const s = document.createElement('script'); s.src = this.pdfjsUrl;
+      s.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = this.workerUrl; ok(); };
+      s.onerror = () => falha(new Error('Não foi possível carregar o leitor de PDF. Verifique a internet ou cole o texto do edital.'));
+      document.head.appendChild(s);
+    });
+  },
+  async lerPDF(file, progresso = () => {}) {
+    await this.carregarPDFJS();
+    const pdf = await window.pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+    const paginas = [];
+    for (let p = 1; p <= pdf.numPages; p++) {
+      progresso(p, pdf.numPages);
+      const pg = await pdf.getPage(p);
+      const tc = await pg.getTextContent();
+      const linhas = [];
+      for (const it of tc.items) {
+        if (!it.str) continue;
+        const y = it.transform[5];
+        let L = linhas.find(l => Math.abs(l.y - y) <= 2.5);
+        if (!L) { L = { y, parts: [] }; linhas.push(L); }
+        L.parts.push({ x: it.transform[4], w: it.width || 0, s: it.str });
+      }
+      linhas.sort((a, b) => b.y - a.y);
+      paginas.push(linhas.map(L => {
+        L.parts.sort((a, b) => a.x - b.x);
+        let out = '', fimAnt = null;
+        for (const p of L.parts) {
+          if (fimAnt !== null && p.x - fimAnt > 1 && !out.endsWith(' ') && !p.s.startsWith(' ')) out += ' ';
+          out += p.s; fimAnt = p.x + p.w;
+        }
+        return out.replace(/\s+/g, ' ').trim();
+      }).filter(Boolean));
+    }
+    // remove cabeçalhos/rodapés repetidos e números de página
+    const freq = {};
+    for (const pg of paginas) for (const l of new Set(pg)) freq[l] = (freq[l] || 0) + 1;
+    const lim = Math.max(3, paginas.length * 0.3);
+    return paginas.map(pg => pg.filter(l => !(freq[l] >= lim && l.length < 140) && !/^(p[áa]gina\s*)?\d{1,4}(\s*(de|\/)\s*\d{1,4})?$/i.test(l)).join('\n')).join('\n');
+  },
+  isUpper(l) {
+    const letras = l.match(/[A-Za-zÀ-ÖØ-öø-ÿ]/g) || [];
+    if (letras.length < 4) return false;
+    const up = letras.filter(c => /[A-ZÀ-ÖØ-Þ]/.test(c)).length;
+    return up / letras.length >= 0.9;
+  },
+  GRP: /^(CONHECIMENTOS|CARGOS?\b|ÁREA|AREA|ESPECIALIDADE|ANEXO|N[ÍI]VEL|PARTE|BLOCO|M[ÓO]DULO|GRUPO|EIXO|OBJETOS? DE AVALIA|CONTE[ÚU]DOS? PROGRAM|PROVA|DISCIPLINAS)/,
+  RUIDO: /^(DO|DA|DOS|DAS|ANEXO|EDITAL|QUADRO|TABELA)\b/,
+  analisar(texto, { subitens = false } = {}) {
+    const linhas = String(texto || '').replace(/\r/g, '').split('\n').map(l => l.replace(/\s+/g, ' ').trim()).filter(Boolean);
+    const idx = linhas.findIndex(l => /CONTE[ÚU]DOS? PROGRAM[ÁA]TICOS?|OBJETOS DE AVALIA[ÇC][ÃA]O/.test(l));
+    let res = idx >= 0 ? this._parse(linhas.slice(idx), subitens) : [];
+    if (!res.length) res = this._parse(linhas, subitens);
+    const t = String(texto || '');
+    const bancas = [['Cebraspe', /cebraspe|cespe/i], ['FGV', /funda[çc][ãa]o getulio vargas|\bFGV\b/i], ['FCC', /funda[çc][ãa]o carlos chagas|\bFCC\b/i], ['Vunesp', /vunesp/i], ['Cesgranrio', /cesgranrio/i], ['IBFC', /\bIBFC\b/i], ['Quadrix', /quadrix/i], ['Instituto AOCP', /\bAOCP\b/i], ['IDECAN', /idecan/i], ['Consulplan', /consulplan/i], ['IADES', /\bIADES\b/i], ['Instituto Consulplan', /instituto consulplan/i], ['FUNDATEC', /fundatec/i], ['IBADE', /\bIBADE\b/i]];
+    const banca = (bancas.find(([, re]) => re.test(t)) || [''])[0];
+    return { materias: res, banca };
+  },
+  _parse(linhas, subitens) {
+    const segs = []; let grupo = ''; let cur = null;
+    const novo = (nome, txt) => {
+      nome = nome.replace(/[\s.:;,–-]+$/, '').trim();
+      if (cur && !cur.txt.trim() && !cur.grupoLinha) { cur.nome += ' ' + nome; cur.txt = txt || ''; return; }
+      cur = { grupo, nome, txt: txt || '' }; segs.push(cur);
+    };
+    const HEAD = /(^|[.;]\s+)([A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ ,\-–\/()]{2,95}?[A-ZÀ-ÖØ-Þ)])\s*:\s*/g;
+    for (let l of linhas) {
+      // "14.2 CONHECIMENTOS ESPECÍFICOS" → título de seção numerado
+      const sn = l.match(/^\d{1,2}(?:\.\d{1,2})*\.?\s+(.+)$/);
+      if (sn && this.isUpper(sn[1].split(':')[0]) && /^[A-ZÀ-ÖØ-Þ]{3}/.test(sn[1])) l = sn[1];
+      const ci = l.indexOf(':');
+      const cab = ci > 0 ? l.slice(0, ci) : l;
+      const resto = ci > 0 ? l.slice(ci + 1).trim() : '';
+      // Linha de grupo (CONHECIMENTOS BÁSICOS, CARGO 1: ...)
+      if (this.isUpper(cab) && this.GRP.test(cab) && (!resto || this.isUpper(resto) || !/[a-zà-ÿ]/.test(resto))) {
+        grupo = l.replace(/[:\s]+$/, ''); cur = null; continue;
+      }
+      // Linha toda em maiúsculas sem dois-pontos = título de matéria
+      if (ci < 0 && this.isUpper(l) && l.length <= 95 && !/^\d/.test(l)) {
+        if (this.RUIDO.test(l)) { cur = null; continue; }
+        novo(l, ''); continue;
+      }
+      // Cabeçalhos "MATÉRIA: conteúdo" (inclusive no meio da linha)
+      HEAD.lastIndex = 0; let m, last = 0, achou = false;
+      while ((m = HEAD.exec(l))) {
+        const nome = m[2];
+        if (!this.isUpper(nome) || !/[A-ZÀ-ÖØ-Þ]{3}/.test(nome)) continue;
+        const ini = m.index + m[1].length;
+        const antes = l.slice(last, ini).trim();
+        if (antes && cur) cur.txt += ' ' + antes + (m[1].trim() ? m[1].trim() : '');
+        if (this.GRP.test(nome) && !/[a-zà-ÿ]/.test(l.slice(HEAD.lastIndex, HEAD.lastIndex + 40))) { grupo = nome; cur = null; }
+        else if (this.RUIDO.test(nome)) { cur = null; }
+        else novo(nome, '');
+        last = HEAD.lastIndex; achou = true;
+      }
+      const sobra = achou ? l.slice(last) : l;
+      if (cur) cur.txt += ' ' + sobra;
+    }
+    const out = [];
+    for (const s of segs) {
+      const topicos = this.topicos(s.txt, subitens);
+      if (!topicos.length) continue;
+      const nome = this.titulo(s.nome);
+      const ex = out.find(o => o.nome === nome && o.grupo === s.grupo);
+      if (ex) ex.topicos.push(...topicos);
+      else out.push({ sel: true, grupo: s.grupo ? this.titulo(s.grupo) : '', nome, peso: 1, topicos });
+    }
+    return out;
+  },
+  topicos(txt, subitens) {
+    txt = String(txt || '').replace(/\s+/g, ' ').trim();
+    if (!txt) return [];
+    const limpa = s => s.replace(/\s+/g, ' ').replace(/^[\s.;:,–-]+|[\s.;,–-]+$/g, '').trim();
+    const re = /(^|[\s.;:])(\d{1,2}(?:\.\d{1,2}){0,3})(?:\.|\)|\s?[-–])?\s+(?=["“(]?[A-ZÀ-ÖØ-Þ])/g;
+    const cands = []; let m;
+    while ((m = re.exec(txt))) cands.push({ num: m[2], parts: m[2].split('.').map(Number), pos: m.index + m[1].length, end: re.lastIndex });
+    const acc = []; let top = 0;
+    for (const c of cands) {
+      const p = c.parts;
+      if (p.length === 1) { if (p[0] === top + 1) { top = p[0]; acc.push(c); } }
+      else if (top > 0 && p[0] === top) acc.push(c);
+    }
+    if (acc.length >= 2 || (acc.length === 1 && acc[0].pos < 3)) {
+      const itens = acc.map((c, i) => ({ num: c.num, lvl: c.parts.length, txt: limpa(txt.slice(c.end, i + 1 < acc.length ? acc[i + 1].pos : txt.length)) }));
+      if (subitens) return itens.filter(i => i.txt).map(i => i.num + ' ' + i.txt);
+      const out = [];
+      for (const it of itens) {
+        if (it.lvl === 1 || !out.length) out.push(it.num + ' ' + it.txt);
+        else out[out.length - 1] += '. ' + it.num + ' ' + it.txt;
+      }
+      return out.map(limpa).filter(s => s.length > 2);
+    }
+    return txt.split(/(?:\.|;)\s+(?=["“(]?[A-ZÀ-ÖØ-Þ])/).map(limpa).filter(s => s.length > 2);
+  },
+  titulo(s) {
+    if (!this.isUpper(s)) return s.trim();
+    const MIN = new Set(['de','da','do','das','dos','e','em','na','no','nas','nos','a','o','as','os','para','com','à','às','ao','aos','por','sobre','ou']);
+    return s.toLowerCase().split(/(\s+|-|–|\/|\()/).map((w, i) => {
+      if (/^(i|ii|iii|iv|v|vi|vii|viii|ix|x|xi|xii)$/.test(w)) return w.toUpperCase();
+      if (i > 0 && MIN.has(w)) return w;
+      return w.charAt(0).toUpperCase() + w.slice(1);
+    }).join('').replace(/\s+/g, ' ').trim();
+  },
+};
+
+/* =========================================================
+   Comparativo
+   ========================================================= */
+const semAcento = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const normMat = s => semAcento(s).replace(/^(nocoes|conhecimentos|fundamentos|topicos)\s+(basicas?\s+)?(de|da|do|em|sobre)\s+/, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+const STOP = new Set('para como entre sobre suas seus pela pelo pelas pelos este esta isso essa desse dessa nocoes geral gerais conceito conceitos aspectos lei leis demais outros outras'.split(' '));
+const palavras = s => new Set(semAcento(s).replace(/[^a-z ]/g, ' ').split(' ').filter(w => w.length >= 4 && !STOP.has(w)));
+function sim(a, b) { if (!a.size || !b.size) return 0; let i = 0; for (const w of a) if (b.has(w)) i++; return i / (a.size + b.size - i); }
+
+/* =========================================================
+   Interface: navegação
+   ========================================================= */
+const ICONS = {
+  home: '<path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/>',
+  chart: '<path d="M5 20v-8M12 20V5M19 20v-5"/>',
+  cal: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  year: '<rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 9.5h17M9.5 9.5v11M15 9.5v11M3.5 15h17"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  doc: '<path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10.5a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5z"/><path d="M14 3.5V8h4M9 12.5h6M9 16h6"/>',
+  rev: '<path d="M19.5 11A7.5 7.5 0 0 0 6 6.8L4.5 8.5M4.5 4v4.5H9M4.5 13A7.5 7.5 0 0 0 18 17.2l1.5-1.7M19.5 20v-4.5H15"/>',
+  book: '<path d="M6 3.5h11a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6zM6 3.5v17M9.5 8.5h5M9.5 12h5"/>',
+  cards: '<rect x="3.5" y="7.5" width="12.5" height="13" rx="2"/><path d="M8 7.5V5a1.5 1.5 0 0 1 1.5-1.5h9A1.5 1.5 0 0 1 20 5v9.5a1.5 1.5 0 0 1-1.5 1.5H16"/>',
+  cmp: '<rect x="3.5" y="4" width="7" height="16" rx="1.5"/><rect x="13.5" y="4" width="7" height="16" rx="1.5"/>',
+  db: '<ellipse cx="12" cy="6" rx="7.5" ry="2.5"/><path d="M4.5 6v12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5V6M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/>',
+  play: '<path d="M8.5 5.5v13l10-6.5z"/>',
+  more: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  chev: '<path d="M9 6l6 6-6 6"/>',
+};
+const ic = (n, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
+const ROTAS = [
+  ['inicio', 'Início', 'home'], ['raiox', 'Raio-X', 'chart'], ['calendario', 'Calendário', 'cal'], ['ano', 'O ano', 'year'],
+  ['rotina', 'Minha rotina', 'clock'], ['editais', 'Editais', 'doc'], ['revisoes', 'Revisões', 'rev'], ['erros', 'Caderno de erros', 'book'],
+  ['cards', 'Cards para Anki', 'cards'], ['comparativo', 'Comparativo', 'cmp'], ['dados', 'Dados e backup', 'db'],
+];
+const rota = () => { const r = location.hash.replace('#', '').split('/')[0]; return r === 'estudar' || ROTAS.some(x => x[0] === r) ? r : 'inicio'; };
+const UI = { calMes: null, dia: null, ano: null, editalAberto: null, matAbertas: new Set(), imp: null, est: { sel: null, passos: {} }, erroFiltro: '', cmpSel: null, anoIni: null, anoMes: null, ia: { txt: '', resp: '', mat: '', props: null } };
+
+function renderNav() {
+  const r = rota();
+  $('#sideNav').innerHTML = ROTAS.map(([k, n, i], idx) => (idx === 10 ? '<div class="sep"></div>' : '') + `<a href="#${k}" class="${r === k ? 'on' : ''}">${ic(i)}${n}</a>`).join('');
+  const bn = [['inicio', 'Início', 'home'], ['calendario', 'Agenda', 'cal'], ['estudar', 'Estudar', 'play'], ['revisoes', 'Revisões', 'rev']];
+  $('#bottomNav').innerHTML = bn.map(([k, n, i]) => k === 'estudar'
+    ? `<a href="#estudar" class="study ${r === k ? 'on' : ''}" aria-label="Estudar"><span class="c">${ic(i)}</span>${n}</a>`
+    : `<a href="#${k}" class="${r === k ? 'on' : ''}">${ic(i)}${n}</a>`).join('')
+    + `<a href="#" data-a="abrirMais" class="${['inicio','calendario','estudar','revisoes'].includes(r) ? '' : 'on'}">${ic('more')}Mais</a>`;
+  const p = S.perfil;
+  $('#brandSub').textContent = p.concursos || 'Concurso público';
+}
+function render() {
+  renderNav();
+  const r = rota();
+  const fn = TELAS[r] || TELAS.inicio;
+  $('#main').innerHTML = fn();
+  document.title = (ROTAS.find(x => x[0] === r) || ['', 'Estudar'])[1] + ' · Guia de Estudos';
+  if (r === 'inicio' || r === 'calendario') atualizarSnap();
+  if (r === 'estudar') iniciarRelogio(); else pararRelogio();
+}
+
+/* Toast e modal */
+function toast(msg) {
+  $('#toast').innerHTML = ''; const el = document.createElement('div'); el.textContent = msg; $('#toast').appendChild(el);
+  setTimeout(() => el.remove(), 3200);
+}
+function modal(html, wide = false) {
+  $('#modal').innerHTML = `<div class="ov" data-a="fecharModalFora"><div class="box ${wide ? 'wide' : ''}" role="dialog" aria-modal="true">${html}</div></div>`;
+}
+function fecharModal() { $('#modal').innerHTML = ''; }
+function confirmar(titulo, texto, ok = 'Confirmar') {
+  return new Promise(res => {
+    modal(`<h2>${esc(titulo)}</h2><p class="ink2">${texto}</p><div class="row" style="justify-content:flex-end;margin-top:18px"><button class="btn" id="cNo">Cancelar</button><button class="btn primary" id="cOk">${esc(ok)}</button></div>`);
+    $('#cNo').onclick = () => { fecharModal(); res(false); };
+    $('#cOk').onclick = () => { fecharModal(); res(true); };
+  });
+}
+
+/* Componentes */
+const vazio = (t, extra = '') => `<div class="empty">${t}${extra ? '<div style="margin-top:10px">' + extra + '</div>' : ''}</div>`;
+const cab = (eb, t, sub = '') => `<div class="eyebrow">${eb}</div><h1>${t}</h1>${sub ? `<p class="sub">${sub}</p>` : '<div style="height:22px"></div>'}`;
+const statusData = st => st === 'confirmada' ? '<span class="tag solid">Confirmada</span>' : '<span class="tag est">Estimada</span>';
+const matOptions = (ed, sel = '') => ed ? ed.materias.map(m => `<option value="${m.id}" ${m.id === sel ? 'selected' : ''}>${esc(m.nome)}</option>`).join('') : '';
+function itemPlano(x, comecar = false) {
+  const tipo = x.tipo === 'revisao' ? `<span class="tag ${x.prevista ? 'est' : 'acc'}">Revisão ${x.rtipo}</span>` : '<span class="tag">Estudo</span>';
+  const atraso = x.atraso > 0 ? `<span class="tag">atrasada ${x.atraso}d</span>` : '';
+  return `<div class="item"><div class="time">${hm(x.inicio)}–${hm(x.fim)}</div><div class="grow"><div class="t">${esc(nomeTop(x.topicoId) || 'Tópico')}</div><div class="s">${esc(nomeMat(x.materiaId))}</div></div><div class="row" style="gap:6px">${atraso}${tipo}${comecar && !x.prevista ? `<a class="btn sm" href="#estudar" data-a="comecar" data-k="${x.key}">Começar</a>` : ''}</div></div>`;
+}
+
+/* =========================================================
+   Telas
+   ========================================================= */
+const TELAS = {};
+
+TELAS.inicio = () => {
+  const hoje = D.today(), ed = ativo(), P = plano(), dia = P.dias[hoje];
+  const h = D.now().getHours();
+  const saud = h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
+  const nome = S.perfil.nome ? ', ' + esc(S.perfil.nome.split(' ')[0]) : '';
+  const sub = [S.perfil.concursos, S.perfil.banca && 'banca ' + S.perfil.banca].filter(Boolean).map(esc).join(' · ');
+  const prog = progressoEdital(ed), des = desempenho();
+  const semana = desempenho(s => D.diff(s.data, hoje) < 7 && s.data <= hoje);
+  let html = cab(D.longo(hoje), `${saud}${nome}.`, sub || 'Seu painel de estudos.');
+
+  if (S.aviso) html += `<div class="notice" style="margin-bottom:20px"><b>Replanejamento feito.</b> Desde ${D.br(S.aviso.desde)}, ${S.aviso.n} ${S.aviso.n === 1 ? 'item planejado ficou' : 'itens planejados ficaram'} sem conclusão. Eles foram redistribuídos a partir de hoje, dentro da sua capacidade diária, sem passar por cima de compromissos e dias de descanso.<div class="row"><a class="btn sm" href="#calendario">Ver calendário</a><button class="btn sm ghost" data-a="fecharAviso">Entendi</button></div></div>`;
+
+  const falta = [];
+  if (!S.perfil.nome && !S.perfil.concursos) falta.push(['Preencha seu perfil (concurso, banca, rotina de trabalho)', '#dados']);
+  if (!['util', 'sabado', 'domingo'].some(k => S.rotina[k].some(r => r.estudo && r.inicio && r.fim))) falta.push(['Defina seus horários de estudo em Minha rotina', '#rotina']);
+  if (!S.editais.length) falta.push(['Importe o edital do seu concurso', '#editais']);
+  if (falta.length) html += `<div class="card" style="margin-bottom:16px"><div class="label">Para começar</div><div class="list">${falta.map(([t, l], i) => `<div class="item"><span class="tag">${i + 1}</span><div class="grow">${t}</div><a class="btn sm" href="${l}">Abrir</a></div>`).join('')}</div></div>`;
+
+  html += `<div class="grid g4">
+    ${stat(ed ? 'Edital · ' + esc(ed.nome) : 'Edital', prog && prog.total ? `${prog.vistos}<small> de ${prog.total}</small>` : null, prog && prog.total ? `${pct(prog.vistos, prog.total)}% dos itens vistos` : 'nenhum edital importado')}
+    ${stat('Horas estudadas', des.n ? dur(des.min) : null, des.n ? `${dur(semana.min)} nos últimos 7 dias` : 'nenhuma sessão registrada')}
+    ${stat('Acertos', des.q ? des.pct + '%' : null, des.q ? `${des.a} de ${des.q} questões` : 'nenhuma questão registrada')}
+    ${stat('Domínio', prog && prog.total ? pct(prog.dom, prog.total) + '%' : null, prog && prog.total ? `${prog.dom} itens dominados` : 'sem dados')}
+  </div>`;
+
+  // Plano de hoje
+  let corpo = '';
+  const apertado = dia && (dia.naoCouberam > 0 || (dia.cap > 0 && dia.cap < P.bloco));
+  if (!ed) corpo = vazio('<b>Nenhum edital ativo.</b> Importe um edital para gerar o plano.', '<a class="btn sm" href="#editais">Importar edital</a>');
+  else if (dia.modo === 'descanso') corpo = vazio('<b>Hoje é dia de descanso.</b> Nada foi planejado.');
+  else if (dia.bloqueado) corpo = vazio('<b>Dia bloqueado por compromisso.</b> O estudo foi movido para os próximos dias.');
+  else if (dia.semJanela) corpo = vazio('<b>Sua rotina não tem horário de estudo para hoje.</b>', '<a class="btn sm" href="#rotina">Configurar rotina</a>');
+  else {
+    const revs = dia.itens.filter(x => x.tipo === 'revisao'), est = dia.itens.filter(x => x.tipo === 'estudo');
+    corpo += `<div class="label">Revisões que vencem (${revs.length})</div>` + (revs.length ? `<div class="list">${revs.map(x => itemPlano(x, true)).join('')}</div>` : '<p class="muted small" style="margin:0 0 6px">Nenhuma revisão para hoje.</p>');
+    corpo += `<div class="label mt">Bloco de estudo</div>` + (est.length ? `<div class="list">${est.map(x => itemPlano(x, true)).join('')}</div>` : `<p class="muted small" style="margin:0">${P.total === 0 && progressoEdital(ed).total ? 'Todos os tópicos do edital já foram estudados.' : dia.modo === 'manutencao' ? 'Dia de manutenção: só revisões.' : dia.cap ? 'O tempo livre de hoje não comporta um bloco inteiro.' : 'Sem tempo livre restante hoje.'}</p>`);
+    if (dia.naoCouberam) corpo += `<div class="notice mt">${dia.naoCouberam} ${dia.naoCouberam === 1 ? 'revisão não coube' : 'revisões não couberam'} no seu limite de hoje e ${dia.naoCouberam === 1 ? 'vai' : 'vão'} para o próximo dia com espaço.<div class="row"><button class="btn sm primary" data-a="autorizar" data-d="${hoje}" data-m="${dia.minNaoCouberam}">Autorizar +${dur(dia.minNaoCouberam)} hoje</button></div></div>`;
+  }
+  const habs = rotinaDoDia(hoje);
+  if (habs.length) {
+    const marc = S.habitos[hoje] || [];
+    corpo += `<div class="label mt">Rotina de hoje</div><div class="list">${habs.map(r => `<label class="item" style="cursor:pointer"><div class="time">${esc(r.inicio)}${r.fim ? '–' + esc(r.fim) : ''}</div><div class="grow t" style="${marc.includes(r.id) ? 'color:var(--muted);text-decoration:line-through' : ''}">${esc(r.atividade)}</div><input type="checkbox" ${marc.includes(r.id) ? 'checked' : ''} data-c="habito" data-id="${r.id}" aria-label="Feito"></label>`).join('')}</div>`;
+  }
+  const feitas = S.sessoes.filter(s => s.data === hoje);
+  if (feitas.length) corpo += `<div class="label mt">Concluído hoje</div><div class="list">${feitas.map(s => `<div class="item"><div class="time">${dur(num(s.minutos))}</div><div class="grow"><div class="t">${esc(nomeTop(s.topicoId) || nomeMat(s.materiaId))}</div><div class="s">${s.tipo === 'revisao' ? 'Revisão' : 'Estudo'}${num(s.questoes) ? ` · ${s.acertos}/${s.questoes} questões` : ''}</div></div></div>`).join('')}</div>`;
+
+  const ms = marcos(5);
+  html += `<div class="grid split-l mt">
+    <div class="card"><div class="card-h"><h2>Seu plano de hoje</h2><div class="row" style="gap:6px"><span class="tag acc">${MODOS[dia.modo]}</span>${dia.cap || dia.usado ? `<span class="tag">${dur(dia.cap)} livres</span>` : ''}${ed && apertado ? '<button class="btn sm" data-a="ajustarDia">Ajustar o dia</button>' : ''}</div></div>${corpo}</div>
+    <div class="stack">
+      <div class="card"><h2>Sessão de estudos</h2><p class="ink2 small" style="margin:6px 0 16px">Cronômetro, passo a passo da noite e registro de questões.</p><a class="btn primary lg block" href="#estudar" data-a="comecar" data-k="">Iniciar sessão de estudos</a>
+      ${dia.modo !== 'descanso' && ed ? `<div style="margin-top:12px;text-align:center"><button class="linkbtn small" data-a="perdiHoje">Não vou conseguir estudar hoje</button></div>` : ''}</div>
+      <div class="card"><div class="label">Próximos marcos</div>${ms.length ? `<div class="list">${ms.map(d => `<div class="item"><div class="grow"><div class="t small">${esc(d.rotulo)}</div><div class="s">${D.br(d.data)} · em ${D.diff(hoje, d.data)} dias${S.editais.length > 1 ? ' · ' + esc(d.ed.nome) : ''}</div></div>${statusData(d.status)}</div>`).join('')}</div>` : '<p class="muted small" style="margin:0">Nenhuma data cadastrada. Adicione em Editais.</p>'}</div>
+      <div class="card"><div class="label">Ritmo do plano</div>${ed && P.total ? `<div class="ink2 small">Com sua rotina atual, os ${P.total} tópicos pendentes terminam em <b>${P.restantes ? 'mais de 2 anos' : D.br(P.fim)}</b>.${(() => { const pr = proximaProva(ed); if (!pr || !P.fim || P.restantes) return ''; const df = D.diff(P.fim, pr.data); return `<br>${df >= 0 ? df + ' dias antes' : -df + ' dias depois'} da prova (data ${pr.status === 'confirmada' ? 'confirmada' : 'estimada'}).`; })()}</div>` : '<p class="muted small" style="margin:0">—</p>'}</div>
+    </div></div>`;
+  return html;
+};
+function stat(label, valor, legenda) {
+  return `<div class="card stat"><div class="label">${label}</div><div class="n ${valor === null ? 'traco' : ''}">${valor === null ? '—' : valor}</div><div class="l">${legenda}</div></div>`;
+}
+function rotinaDoDia(ds) {
+  return (S.rotina[Planner.tipoDia(ds)] || []).filter(r => !r.estudo && r.atividade && r.inicio).sort((a, b) => a.inicio < b.inicio ? -1 : 1);
+}
+function marcos(n = 6) {
+  const hoje = D.today();
+  return S.editais.flatMap(e => (e.datas || []).filter(d => d.data && d.data >= hoje).map(d => ({ ...d, ed: e }))).sort((a, b) => a.data < b.data ? -1 : 1).slice(0, n);
+}
+function revEmDia() {
+  const hoje = D.today();
+  const venc = S.revisoes.filter(r => achar(r.topicoId) && (r.data < hoje || (r.data === hoje && r.feita)));
+  if (!venc.length) return null;
+  const ok = venc.filter(r => r.feita && r.feitaEm <= r.data).length;
+  return { pct: pct(ok, venc.length), ok, n: venc.length };
+}
+
+TELAS.raiox = () => {
+  const ed = ativo();
+  let html = cab('Desempenho', 'Raio-X', 'Como você está indo, só com o que você registrou. Se não há registro, aparece um traço.');
+  if (!ed) return html + vazio('<b>Nenhum edital ativo.</b>', '<a class="btn sm" href="#editais">Importar edital</a>');
+  const des = desempenho(), re = revEmDia(), prog = progressoEdital(ed);
+  const cebraspe = /cebraspe|cespe/i.test((ed.banca || '') + ' ' + S.perfil.banca);
+  const tipo = S.metaTipo || (cebraspe ? 'liquido' : 'acertos');
+  const meta = S.metaAcertos;
+  html += `<div class="grid g4">
+    ${stat('Itens registrados', des.q || null, des.q ? `questões em ${des.n} sessões` : 'nenhuma questão registrada')}
+    ${stat('Líquido geral', des.q ? des.liq + '%' : null, 'certos menos errados, sobre o total')}
+    ${stat('Revisões em dia', re ? re.pct + '%' : null, re ? `${re.ok} de ${re.n} já vencidas feitas no prazo` : 'nenhuma revisão vencida ainda')}
+    ${stat('Domínio', prog.total ? `${prog.dom}<small> de ${prog.total}</small>` : null, 'itens do edital marcados como dominados')}
+  </div>`;
+  html += `<div class="card mt"><form data-f="meta" class="row" style="align-items:flex-end"><div class="field" style="width:150px"><label for="metaIn">Meta (%)</label><input id="metaIn" name="meta" type="number" min="1" max="100" value="${meta ?? ''}" placeholder="Ex.: 85"></div><div class="field" style="width:200px"><label>Medir por</label><select name="tipo"><option value="liquido" ${tipo === 'liquido' ? 'selected' : ''}>Líquido (certo − errado)</option><option value="acertos" ${tipo === 'acertos' ? 'selected' : ''}>% de acertos</option></select></div><button class="btn">Salvar meta</button></form>
+    <p class="hint" style="margin:10px 0 0">${cebraspe ? 'No Cebraspe, cada item errado anula um certo, por isso o líquido importa mais que o bruto. Deixar em branco pode ser estratégia.' : 'O líquido desconta os erros dos acertos. Use-o se sua banca penaliza erro.'} Para o líquido ser exato, informe as questões deixadas em branco ao registrar a sessão.</p></div>`;
+  const val = d => tipo === 'liquido' ? d.liq : d.pct;
+  const linhas = ed.materias.map(m => {
+    const d = desempenho(s => s.materiaId === m.id);
+    return { m, d, vis: m.topicos.filter(t => t.estado > 0).length, dom: m.topicos.filter(t => t.estado >= 3).length, tot: m.topicos.length };
+  });
+  html += `<div class="card mt"><div class="card-h"><h2>Por matéria</h2><span class="muted small">${esc(ed.nome)}</span></div><div class="tablewrap"><table><thead><tr><th>Matéria</th><th style="min-width:110px">Edital visto</th><th class="num">Horas</th><th class="num">Questões</th><th class="num">Acertos</th><th class="num">Líquido</th><th>Meta</th></tr></thead><tbody>${linhas.map(l => {
+    const p = pct(l.vis, l.tot) || 0;
+    const st = l.d.q ? (meta ? (val(l.d) >= meta ? '<span class="tag acc">Na meta</span>' : `<span class="tag">${meta - val(l.d)} p.p. abaixo</span>`) : '<span class="muted small">defina a meta</span>') : '<span class="muted small">não sei: sem registro</span>';
+    return `<tr><td><b>${esc(l.m.nome)}</b>${num(l.m.peso) !== 1 ? `<div class="muted small">peso ${l.m.peso}</div>` : ''}</td><td><div class="bar"><i style="width:${p}%"></i></div><div class="muted small">${l.vis}/${l.tot}${l.dom ? ` · ${l.dom} dominados` : ''}</div></td><td class="num">${l.d.min ? dur(l.d.min) : '—'}</td><td class="num">${l.d.q || '—'}</td><td class="num">${l.d.q ? l.d.pct + '%' : '—'}</td><td class="num">${l.d.q ? l.d.liq + '%' : '—'}</td><td>${st}</td></tr>`;
+  }).join('')}</tbody></table></div></div>`;
+
+  const rec = [];
+  const hoje = D.today();
+  const atras = S.revisoes.filter(r => !r.feita && r.data < hoje && achar(r.topicoId));
+  if (atras.length) { const pm = {}; for (const r of atras) pm[r.materiaId] = (pm[r.materiaId] || 0) + 1; const top = Object.entries(pm).sort((a, b) => b[1] - a[1])[0]; rec.push(`<b>${atras.length} ${atras.length === 1 ? 'revisão atrasada' : 'revisões atrasadas'}${top ? ', a maioria de ' + esc(nomeMat(top[0])) : ''}.</b> Elas entram primeiro no plano. Puxe da memória antes de conferir a resposta.`); }
+  if (meta) {
+    const abaixo = linhas.filter(l => l.d.q >= 10 && val(l.d) < meta).sort((a, b) => val(a.d) - val(b.d))[0];
+    if (abaixo) rec.push(`<b>Reforce ${esc(abaixo.m.nome)}.</b> ${tipo === 'liquido' ? 'Líquido' : 'Acertos'} em ${val(abaixo.d)}%, abaixo da meta de ${meta}%. Volte à fonte nos tópicos do caderno de erros.`);
+  }
+  for (const l of linhas.filter(l => l.vis >= 1 && l.d.q < 10).slice(0, 2)) rec.push(`<b>Registre questões de ${esc(l.m.nome)}.</b> Só ${l.d.q} ${l.d.q === 1 ? 'item registrado' : 'itens registrados'} até agora. Ao terminar a sessão, anote certos e errados: isso alimenta o diagnóstico.`);
+  const nunca = linhas.filter(l => l.tot && !l.vis && !l.d.n).sort((a, b) => num(b.m.peso) - num(a.m.peso))[0];
+  if (nunca) rec.push(`<b>Comece ${esc(nunca.m.nome)}.</b> Nenhum tópico desta matéria foi estudado ainda.`);
+  const cx = {}; for (const e of S.erros) cx[e.caixa] = (cx[e.caixa] || 0) + 1;
+  const topCx = Object.entries(cx).sort((a, b) => b[1] - a[1])[0];
+  if (topCx && S.erros.length >= 5 && CAIXAS[topCx[0]]) rec.push(`<b>Seu erro mais comum é "${CAIXAS[topCx[0]].nome}"</b> (${topCx[1]} de ${S.erros.length}). ${CAIXAS[topCx[0]].acao}`);
+  const ajustes = ajustesSugeridos(linhas, meta, val);
+  html += `<div class="card mt"><div class="card-h"><h2>O que fazer agora</h2><button class="btn sm ${ajustes.length ? 'primary' : ''}" data-a="ajustarPlano" ${ajustes.length ? '' : 'disabled title="Sem matérias abaixo da meta com 10+ questões registradas"'}>Ajustar o plano</button></div>${rec.length ? `<div class="list">${rec.slice(0, 5).map((r, i) => `<div class="item"><span class="tag acc">${i + 1}</span><div class="grow ink2">${r}</div></div>`).join('')}</div>` : vazio('Ainda não sei: sem dados suficientes. Registre sessões com questões e erros.')}
+    <p class="hint mt" style="margin-bottom:0">"Ajustar o plano" aumenta o peso das matérias abaixo da meta, para que apareçam mais nas próximas semanas. Você confere antes de aplicar.</p></div>`;
+  return html;
+};
+function ajustesSugeridos(linhas, meta, val) {
+  if (!meta) return [];
+  return linhas.filter(l => l.d.q >= 10 && val(l.d) < meta && (num(l.m.peso) || 1) < 3).map(l => ({ m: l.m, de: num(l.m.peso) || 1, para: Math.min(3, (num(l.m.peso) || 1) + 0.5), v: val(l.d) }));
+}
+
+TELAS.calendario = () => {
+  const hoje = D.today(), P = plano();
+  if (!UI.calMes) UI.calMes = hoje.slice(0, 7);
+  if (!UI.dia) UI.dia = hoje;
+  const [y, m] = UI.calMes.split('-').map(Number);
+  const prim = new Date(y, m - 1, 1), nd = new Date(y, m, 0).getDate();
+  let cells = DIAS.map(d => `<div class="wd">${d}</div>`).join('');
+  for (let i = 0; i < prim.getDay(); i++) cells += '<div class="d out"></div>';
+  for (let d = 1; d <= nd; d++) {
+    const ds = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    const pd = P.dias[ds];
+    const modo = Planner.modo(S, ds);
+    const comps = S.compromissos.filter(c => c.data === ds).length;
+    const feitoMin = sum(S.sessoes.filter(s => s.data === ds).map(s => num(s.minutos)));
+    let info = '';
+    if (ds < hoje) info = feitoMin ? `<span class="mi"><b>${dur(feitoMin)}</b> feito</span>` : '';
+    else if (modo === 'descanso') info = '<span class="mi">desc.</span>';
+    else if (pd) info = pd.planejado ? `<span class="mi"><b>${dur(pd.planejado)}</b></span>` : '';
+    if (ds >= hoje && modo !== 'integral' && modo !== 'descanso') info += `<span class="mi opt">${MODOS[modo].toLowerCase()}</span>`;
+    const c1 = S.compromissos.find(c => c.data === ds);
+    if (c1) info += `<span class="mi cp opt">${esc(c1.titulo)}${comps > 1 ? ' +' + (comps - 1) : ''}</span>`;
+    const e1 = ds >= hoje && pd ? pd.itens.find(x => x.tipo === 'estudo') : null;
+    if (e1) info += `<span class="mi lb opt">${esc(nomeMat(e1.materiaId))}</span>`;
+    cells += `<button class="d ${ds === hoje ? 'hoje' : ''} ${ds === UI.dia ? 'sel' : ''} ${ds < hoje ? 'past' : ''}" data-a="selDia" data-d="${ds}"><span class="dn">${d}</span>${info}</button>`;
+  }
+  const nIcs = S.compromissos.filter(c => c.origem === 'ics').length;
+  let html = cab('Agenda', 'Calendário', 'Seus compromissos e o estudo de cada dia. Se tem consulta, festa ou plantão, o plano enxerga e nada fica por cima de outra coisa.');
+  html += `<div class="row" style="margin:-8px 0 16px"><button class="btn sm" data-a="importarIcs">Importar Google Agenda (.ics)</button>${nIcs ? `<span class="muted small">${nIcs} compromissos importados</span><button class="btn sm ghost" data-a="delIcs">Remover importados</button>` : '<span class="hint">No Google Agenda: Configurações › Importar e exportar › Exportar.</span>'}</div>`;
+  html += `<div class="grid split-l" id="calGrid">
+  <div class="card"><div class="card-h"><h2>${MESES_L[m - 1].replace(/^./, c => c.toUpperCase())} ${y}</h2><div class="row" style="gap:6px"><button class="btn sm" data-a="mes" data-n="-1" aria-label="Mês anterior">‹</button><button class="btn sm" data-a="mesHoje">Hoje</button><button class="btn sm" data-a="mes" data-n="1" aria-label="Próximo mês">›</button></div></div><div class="cal">${cells}</div></div>
+  <div>${painelDia(UI.dia)}</div></div>`;
+  return html;
+};
+function painelDia(ds) {
+  const hoje = D.today(), P = plano();
+  const modo = Planner.modo(S, ds), manual = !!S.modos[ds];
+  const pd = ds >= hoje ? P.dias[ds] : null;
+  const comps = S.compromissos.filter(c => c.data === ds).sort((a, b) => (a.inicio || '') < (b.inicio || '') ? -1 : 1);
+  const jan = Planner.janelas(S, ds);
+  let h = `<div class="card"><div class="eyebrow">${ds === hoje ? 'Hoje' : ds < hoje ? 'Passado' : 'Planejado'}</div><h2 style="margin:4px 0 14px">${D.longo(ds).replace(/^./, c => c.toUpperCase())}</h2>`;
+  const bj = Iv.total(jan), durM = { integral: bj, reduzido: Math.floor(bj / 2), manutencao: Math.min(bj, clamp(num(S.rotina.manutencao) || 40, 5, 600)), descanso: 0 };
+  h += `<div class="label">Modo do dia</div><div class="seg" style="flex-wrap:wrap">${Object.entries(MODOS).map(([k, n]) => `<button class="${modo === k ? 'on' : ''}" data-a="setModo" data-d="${ds}" data-m="${k}">${n}${bj && k !== 'descanso' ? ` · ${dur(durM[k])}` : ''}</button>`).join('')}</div>
+    <div class="hint" style="margin-top:6px">${MODOS_D[modo]} ${manual ? `<button class="linkbtn" data-a="setModo" data-d="${ds}" data-m="">Voltar ao padrão</button>` : '<span>(padrão da rotina)</span>'}</div>`;
+  h += `<div class="label mt">Janela de estudo</div><div class="small ink2">${jan.length ? jan.map(([s, e]) => hm(s) + '–' + hm(e)).join(', ') + ` · ${dur(Iv.total(jan))}` : 'Sem horário de estudo neste dia da semana. <a href="#rotina">Ajustar rotina</a>'}${pd && pd.extra ? ` · <b>+${dur(pd.extra)} autorizados</b> <button class="linkbtn" data-a="desautorizar" data-d="${ds}">remover</button>` : ''}</div>`;
+
+  // Linha do tempo
+  const eventos = [];
+  for (const c of comps) eventos.push({ ord: c.diaInteiro || c.nota ? -1 : tm(c.inicio), html: `<div class="item"><div class="time">${c.diaInteiro ? 'Dia inteiro' : c.nota ? 'Dia todo' : esc(c.inicio) + '–' + esc(c.fim)}</div><div class="grow"><div class="kind">${esc(c.tipo || 'Compromisso')}${c.nota && !c.diaInteiro ? ' · não bloqueia' : ''}</div><div class="t">${esc(c.titulo)}</div></div>${c.nota ? `<button class="btn sm ghost" data-a="bloquearDia" data-id="${c.id}">${c.diaInteiro ? 'Liberar dia' : 'Bloquear dia'}</button>` : ''}<button class="x" data-a="delComp" data-id="${c.id}" aria-label="Remover compromisso">×</button></div>` });
+  if (pd) for (const x of pd.itens) eventos.push({ ord: x.inicio, html: itemPlano(x) });
+  if (ds < hoje) for (const s of S.sessoes.filter(s => s.data === ds)) eventos.push({ ord: 0, html: `<div class="item"><div class="time">${dur(num(s.minutos))}</div><div class="grow"><div class="kind">Registrado</div><div class="t">${esc(nomeTop(s.topicoId) || nomeMat(s.materiaId))}</div></div></div>` });
+  eventos.sort((a, b) => a.ord - b.ord);
+  h += `<div class="label mt">Compromissos e estudo</div>` + (eventos.length ? `<div class="list timeline">${eventos.map(e => e.html).join('')}</div>` : `<p class="muted small" style="margin:0">${ds < hoje ? 'Nada registrado neste dia.' : 'Nada planejado.'}</p>`);
+  if (pd && pd.naoCouberam) h += `<div class="notice mt">${pd.naoCouberam} ${pd.naoCouberam === 1 ? 'revisão não coube' : 'revisões não couberam'} no limite deste dia.<div class="row"><button class="btn sm primary" data-a="autorizar" data-d="${ds}" data-m="${pd.minNaoCouberam}">Autorizar +${dur(pd.minNaoCouberam)}</button></div></div>`;
+  if (ds >= hoje && jan.length && modo !== 'descanso') h += `<details class="mt"><summary>Autorizar tempo extra neste dia</summary><form data-f="extra" data-d="${ds}" class="row" style="margin-top:10px"><input name="min" type="number" min="5" max="300" step="5" placeholder="minutos" style="max-width:130px" required><button class="btn sm">Autorizar</button></form><div class="hint" style="margin-top:6px">O tempo extra entra logo após o fim da sua janela e nunca sobre um compromisso.</div></details>`;
+  if (ds >= hoje) h += `<div class="label mt">Novo compromisso</div><form data-f="comp" data-d="${ds}" class="stack" style="gap:10px"><div class="row"><input name="titulo" placeholder="Ex.: consulta, festa, plantão" required maxlength="120" class="grow" style="min-width:160px"><select name="tipo" style="width:130px" aria-label="Tipo"><option>Pessoal</option><option>Trabalho</option><option>Plantão</option><option>Saúde</option><option>Evento</option></select></div><div class="row"><input name="inicio" type="time" style="max-width:130px" aria-label="Início"><span class="muted">até</span><input name="fim" type="time" style="max-width:130px" aria-label="Fim"><label class="row small" style="gap:6px"><input type="checkbox" name="dia"> Dia inteiro</label></div><button class="btn sm" style="align-self:flex-start">Adicionar</button></form>`;
+  return h + '</div>';
+}
+
+TELAS.ano = () => {
+  const hoje = D.today();
+  if (!UI.anoIni) UI.anoIni = hoje.slice(0, 7);
+  const [y0, m0] = UI.anoIni.split('-').map(Number);
+  const meses = []; for (let i = 0; i < 13; i++) { const d = new Date(y0, m0 - 1 + i, 1); meses.push(D.fmt(d).slice(0, 7)); }
+  if (!UI.anoMes || !meses.includes(UI.anoMes)) UI.anoMes = meses.includes(hoje.slice(0, 7)) ? hoje.slice(0, 7) : meses[0];
+  const datas = S.editais.flatMap(e => (e.datas || []).filter(d => d.data).map(d => ({ ...d, ed: e })));
+  const fases = S.fases.map((f, i) => ({ ...f, cor: SHADES[i % SHADES.length] }));
+  const faseDe = ds => fases.find(f => f.inicio <= ds && f.fim >= ds);
+  let html = cab('Visão geral', 'O ano', 'Mês a mês: cada quadradinho é uma semana e a cor é a fase. Clique num mês para ver as semanas, com horas previstas e cumpridas.');
+  html += `<div class="row between" style="margin-bottom:14px"><div class="row" style="gap:6px"><button class="btn sm" data-a="anoNav" data-n="-12" aria-label="Anterior">‹</button><h2 style="text-align:center;font-size:17px">${mesBr(meses[0])} – ${mesBr(meses[12])}</h2><button class="btn sm" data-a="anoNav" data-n="12" aria-label="Próximo">›</button><button class="btn sm ghost" data-a="anoNav" data-n="0">Hoje</button></div>
+    <div class="row small" style="gap:10px">${fases.map(f => `<span class="row" style="gap:5px"><i class="sw" style="background:${f.cor}"></i>${esc(f.nome)}</span>`).join('')}<span class="tag solid">Confirmada</span><span class="tag est">Estimada</span></div></div>`;
+  html += '<div class="year">';
+  for (const ym of meses) {
+    const sem = semanasDoMes(ym);
+    const evs = datas.filter(d => d.data.slice(0, 7) === ym).sort((a, b) => a.data < b.data ? -1 : 1);
+    const horas = sum(S.sessoes.filter(s => s.data.slice(0, 7) === ym).map(s => num(s.minutos)));
+    const comps = S.compromissos.filter(c => c.data.slice(0, 7) === ym).length;
+    html += `<button class="mon ${hoje.slice(0, 7) === ym ? 'cur' : ''} ${UI.anoMes === ym ? 'sel' : ''}" data-a="anoMes" data-m="${ym}"><h3>${MESES_L[+ym.slice(5) - 1].replace(/^./, c => c.toUpperCase())} <span class="muted small" style="font-family:var(--sans);font-weight:500">${ym.slice(0, 4)}</span></h3>
+      <div class="wks">${sem.map(w => { const f = faseDe(w); return `<i class="wk" style="${f ? 'background:' + f.cor : ''}" title="Semana de ${D.curto(w)}${f ? ' · ' + esc(f.nome) : ''}"></i>`; }).join('')}</div>
+      <div class="muted small">${sem.length} semanas${horas ? ' · ' + dur(horas) + ' feitas' : ''}${comps ? ' · ' + comps + ' compr.' : ''}</div>
+      ${evs.map(d => `<div class="ev"><b>${d.data.slice(8)}</b> ${esc(d.rotulo)} ${statusData(d.status)}</div>`).join('')}</button>`;
+  }
+  html += '</div>';
+  // Semanas do mês escolhido
+  const P = plano();
+  const linhas = semanasDoMes(UI.anoMes).map(seg => {
+    const dias = Array.from({ length: 7 }, (_, i) => D.add(seg, i));
+    let prev = 0, feito = 0, noites = 0, prevConhecido = true;
+    for (const d of dias) {
+      const f = sum(S.sessoes.filter(s => s.data === d).map(s => num(s.minutos))); feito += f;
+      let p = null;
+      if (d >= hoje) p = P.dias[d] ? P.dias[d].planejado + (d === hoje ? P.dias[d].usado : 0) : null;
+      else p = S.previsto[d] ?? null;
+      if (p === null) prevConhecido = prevConhecido && d < hoje ? false : prevConhecido; else prev += p;
+      if ((p || 0) > 0 || f > 0) noites++;
+    }
+    const f = faseDe(seg);
+    const comps = S.compromissos.filter(c => dias.includes(c.data));
+    return `<tr><td><b>${D.curto(dias[0])} – ${D.curto(dias[6])}</b></td><td>${f ? `<span class="row" style="gap:6px"><i class="sw" style="background:${f.cor}"></i>${esc(f.nome)}</span>` : '<span class="muted">—</span>'}</td><td class="num">${noites || '—'}</td><td class="num">${prev ? dur(prev) : '—'}</td><td class="num">${feito ? dur(feito) : (dias[0] < hoje ? '0' : '—')}</td><td>${comps.length ? comps.slice(0, 3).map(c => esc(c.titulo)).join(', ') + (comps.length > 3 ? ` +${comps.length - 3}` : '') : '<span class="muted">—</span>'}</td></tr>`;
+  });
+  html += `<div class="card mt"><div class="card-h"><h2>${MESES_L[+UI.anoMes.slice(5) - 1].replace(/^./, c => c.toUpperCase())} de ${UI.anoMes.slice(0, 4)}</h2><span class="muted small">previsto × cumprido</span></div><div class="tablewrap"><table><thead><tr><th>Semana</th><th>Fase</th><th class="num">Dias de estudo</th><th class="num">Horas previstas</th><th class="num">Horas cumpridas</th><th>Compromissos</th></tr></thead><tbody>${linhas.join('')}</tbody></table></div><p class="hint mt" style="margin-bottom:0">Semanas passadas mostram o previsto registrado no dia (a partir de quando você começou a usar a plataforma).</p></div>`;
+  html += `<div class="grid g2 mt2"><div class="card"><h2>Fases do estudo</h2><div style="height:12px"></div>${fases.length ? `<div class="list">${fases.slice().sort((a, b) => a.inicio < b.inicio ? -1 : 1).map(f => `<div class="item"><i class="sw" style="background:${f.cor}"></i><div class="grow"><div class="t">${esc(f.nome)}</div><div class="s">${D.br(f.inicio)} a ${D.br(f.fim)}${f.desc ? ' · ' + esc(f.desc) : ''}</div></div><button class="x" data-a="delFase" data-id="${f.id}" aria-label="Remover fase">×</button></div>`).join('')}</div>` : vazio('Nenhuma fase definida ainda. Você decide as etapas do seu ano.')}</div>
+  <div class="card"><h2>Nova fase</h2><div style="height:12px"></div><form data-f="fase" class="stack" style="gap:12px"><div class="field"><label>Nome</label><input name="nome" required maxlength="40" placeholder="Ex.: base, ciclo, consolidação, reta final"></div><div class="grid g2" style="gap:10px"><div class="field"><label>Início</label><input name="inicio" type="date" required value="${hoje}"></div><div class="field"><label>Fim</label><input name="fim" type="date" required></div></div><div class="field"><label>Observação</label><input name="desc" maxlength="120"></div><button class="btn" style="align-self:flex-start">Adicionar fase</button></form></div></div>`;
+  return html;
+};
+const SHADES = ['#2D6CDF', '#8DB0EE', '#1D4596', '#C4D7F6', '#5B8DE6', '#0F2A5F'];
+function semanasDoMes(ym) {
+  const [y, m] = ym.split('-').map(Number); const out = [];
+  const d = new Date(y, m - 1, 1); while (d.getDay() !== 1) d.setDate(d.getDate() + 1);
+  while (d.getMonth() === m - 1) { out.push(D.fmt(d)); d.setDate(d.getDate() + 7); }
+  return out;
+}
+
+const mesBr = ym => ym ? MESES[+ym.slice(5, 7) - 1] + '/' + ym.slice(0, 4) : '';
+
+TELAS.rotina = () => {
+  const R = S.rotina;
+  const tipos = [['util', 'Dia útil'], ['sabado', 'Sábado'], ['domingo', 'Domingo']];
+  let html = cab('Rotina', 'Minha rotina', 'Seus horários fixos. As linhas marcadas como estudo formam a janela que o planejador usa — ele nunca passa desse limite sem sua autorização.');
+  html += '<div class="grid g3">';
+  for (const [k, n] of tipos) {
+    const rows = R[k].slice().sort((a, b) => (a.inicio || '99') < (b.inicio || '99') ? -1 : 1);
+    const jan = Iv.total(Iv.merge(rows.filter(r => r.estudo && r.inicio && r.fim).map(r => [tm(r.inicio), tm(r.fim)])));
+    const conflitos = [];
+    for (let i = 0; i < rows.length; i++) for (let j = i + 1; j < rows.length; j++) {
+      const a = rows[i], b = rows[j];
+      if (a.inicio && a.fim && b.inicio && b.fim && tm(a.inicio) < tm(b.fim) && tm(b.inicio) < tm(a.fim)) conflitos.push(`${esc(a.atividade || 'sem nome')} e ${esc(b.atividade || 'sem nome')}`);
+    }
+    html += `<div class="card"><div class="card-h"><h2>${n}</h2><span class="tag ${jan ? 'acc' : ''}">${jan ? dur(jan) + ' de estudo' : 'sem estudo'}</span></div>
+      ${rows.length ? rows.map(r => `<div class="rot-row"><input type="time" value="${esc(r.inicio)}" data-c="rotRow" data-k="${k}" data-id="${r.id}" data-f="inicio" aria-label="Início"><input type="time" value="${esc(r.fim)}" data-c="rotRow" data-k="${k}" data-id="${r.id}" data-f="fim" aria-label="Fim"><input class="ra" value="${esc(r.atividade)}" placeholder="Atividade" data-c="rotRow" data-k="${k}" data-id="${r.id}" data-f="atividade"><label class="row small" style="gap:5px" title="Conta como horário de estudo"><input type="checkbox" ${r.estudo ? 'checked' : ''} data-c="rotRow" data-k="${k}" data-id="${r.id}" data-f="estudo">estudo</label><button class="x" data-a="delRot" data-k="${k}" data-id="${r.id}" aria-label="Remover">×</button></div>`).join('') : '<p class="muted small" style="margin:0 0 10px">Nenhum horário cadastrado.</p>'}
+      ${conflitos.length ? `<div class="warn">Horários sobrepostos: ${conflitos.join('; ')}</div>` : ''}
+      <div class="row" style="margin-top:8px"><button class="btn sm" data-a="addRot" data-k="${k}">Adicionar horário</button><button class="btn sm ghost" data-a="addRot" data-k="${k}" data-estudo="1">+ Janela de estudo</button></div>
+      ${k === 'util' ? '' : ''}</div>`;
+  }
+  html += '</div>';
+  html += `<div class="grid g2 mt"><div class="card"><h2>Ajustes do plano</h2><div style="height:12px"></div>
+    <div class="grid g3" style="gap:10px">
+      <div class="field"><label>Bloco de estudo (min)</label><input type="number" min="10" max="300" step="5" value="${R.bloco}" data-c="rotCfg" data-f="bloco"></div>
+      <div class="field"><label>Revisão (min)</label><input type="number" min="5" max="120" step="5" value="${R.revisao}" data-c="rotCfg" data-f="revisao"></div>
+      <div class="field"><label>Intervalo (min)</label><input type="number" min="0" max="60" step="5" value="${R.intervalo}" data-c="rotCfg" data-f="intervalo"></div>
+      <div class="field"><label>Manutenção (min)</label><input type="number" min="5" max="600" step="5" value="${R.manutencao ?? 40}" data-c="rotCfg" data-f="manutencao"></div>
+    </div><p class="hint">Integral usa toda a janela de estudo; reduzido, metade; manutenção, só revisões até o limite acima. Linhas que não são de estudo (Anki, leitura, inglês no trajeto) aparecem como rotina do dia no Início.</p>
+    <div class="label mt">Dias de descanso fixos</div><div class="pill-choice">${DIAS.map((d, i) => `<label><input type="checkbox" ${R.descanso.includes(i) ? 'checked' : ''} data-c="descanso" data-i="${i}">${d}</label>`).join('')}</div>
+    <p class="hint">Para mudar um dia específico (folga, viagem, plantão), use o modo do dia no Calendário.</p></div>
+  <div class="card"><h2>Passo a passo da sessão da noite</h2><p class="hint" style="margin:4px 0 12px">Aparece como checklist na tela Estudar. Ex.: itens da banca, lei, súmulas, questões, cards, caderno de erros.</p>
+    ${R.passos.length ? `<div class="list">${R.passos.map((p, i) => `<div class="item"><span class="tag">${i + 1}</span><div class="grow">${esc(p.t)}</div>${p.min ? `<span class="muted small">${p.min} min</span>` : ''}<button class="x" data-a="movPasso" data-i="${i}" data-n="-1" aria-label="Subir">↑</button><button class="x" data-a="movPasso" data-i="${i}" data-n="1" aria-label="Descer">↓</button><button class="x" data-a="delPasso" data-i="${i}" aria-label="Remover">×</button></div>`).join('')}</div>` : vazio('Nenhum passo cadastrado.')}
+    ${R.passos.length && R.passos.some(p => p.min) ? `<div class="small muted mt">Total: ${dur(sum(R.passos.map(p => num(p.min))))}</div>` : ''}
+    <form data-f="passo" class="row mt"><input name="p" class="grow" required maxlength="140" placeholder="Ex.: 10 min de itens da banca antes de ler"><input name="min" type="number" min="1" max="300" placeholder="min" style="width:80px" aria-label="Minutos"><button class="btn">Adicionar</button></form></div></div>`;
+  return html;
+};
+
+TELAS.editais = () => {
+  if (UI.imp) return telaImport();
+  if (UI.editalAberto && S.editais.some(e => e.id === UI.editalAberto)) return telaEdital(S.editais.find(e => e.id === UI.editalAberto));
+  let html = cab('Conteúdo', 'Editais', 'Importe o edital (PDF ou texto) e a plataforma extrai matérias e tópicos. Cada tópico tem três estados: estudado, revisado e dominado.');
+  html += `<div class="row" style="margin-bottom:18px"><button class="btn primary" data-a="novoImport">Importar edital</button><button class="btn" data-a="novoEditalManual">Criar manualmente</button></div>`;
+  if (!S.editais.length) return html + vazio('<b>Nenhum edital cadastrado.</b> Importe o PDF do edital ou cole o trecho do conteúdo programático.');
+  html += '<div class="grid g2">' + S.editais.map(e => {
+    const p = progressoEdital(e), pr = proximaProva(e);
+    return `<div class="card"><div class="card-h"><div><h2>${esc(e.nome)}</h2><div class="muted small">${[e.banca, e.cargo].filter(Boolean).map(esc).join(' · ') || 'Sem banca/cargo'}</div></div>${e.id === S.editalAtivo ? '<span class="tag acc">Ativo</span>' : ''}</div>
+      <div class="bar"><i style="width:${pct(p.vistos, p.total) || 0}%"></i></div>
+      <div class="row between small muted" style="margin-top:6px"><span>${e.materias.length} matérias · ${p.total} tópicos</span><span>${p.vistos} estudados · ${p.rev} revisados · ${p.dom} dominados</span></div>
+      ${pr ? `<div class="small mt">Prova: <b>${D.br(pr.data)}</b> ${statusData(pr.status)}</div>` : ''}
+      <div class="row mt"><button class="btn sm" data-a="abrirEdital" data-id="${e.id}">Abrir</button>${e.id !== S.editalAtivo ? `<button class="btn sm ghost" data-a="ativarEdital" data-id="${e.id}">Tornar ativo</button>` : ''}</div></div>`;
+  }).join('') + '</div>';
+  return html;
+};
+function telaImport() {
+  const I = UI.imp;
+  let html = `<button class="btn sm ghost" data-a="cancelImport" style="margin-bottom:10px">‹ Voltar</button>` + cab('Editais', 'Importar edital', 'Envie o PDF do edital ou cole o texto do conteúdo programático. Nada é enviado para servidores: a leitura acontece no seu navegador.');
+  if (!I.res) {
+    html += `<div class="card"><div class="grid g2">
+      <div class="field"><label>Arquivo do edital (PDF ou TXT)</label><input type="file" id="impFile" accept=".pdf,.txt,application/pdf,text/plain" data-c="impFile"><div class="hint">${I.status ? esc(I.status) : 'PDFs com texto selecionável. PDFs escaneados (imagem) não funcionam: nesse caso, cole o texto.'}</div></div>
+      <div class="field"><label>Opções</label><label class="row small" style="gap:8px"><input type="checkbox" id="impSub" ${I.sub ? 'checked' : ''} data-c="impSub"> Separar subitens (1.1, 1.2…) como tópicos próprios</label><div class="hint">Desmarcado: cada item principal vira um tópico e os subitens ficam no texto dele.</div></div></div>
+      <div class="field mt"><label for="impTxt">Ou cole o texto</label><textarea id="impTxt" rows="12" placeholder="Cole aqui o trecho de conteúdos programáticos (ex.: LÍNGUA PORTUGUESA: 1 Compreensão e interpretação de textos. 2 ...)">${esc(I.texto || '')}</textarea></div>
+      ${I.erro ? `<div class="notice mt">${esc(I.erro)}</div>` : ''}
+      <div class="row mt"><button class="btn primary" data-a="analisar">Analisar texto</button></div></div>`;
+    return html;
+  }
+  const grupos = [...new Set(I.res.map(m => m.grupo))];
+  const sel = I.res.filter(m => m.sel);
+  html += `<div class="card" style="margin-bottom:16px"><h2>Dados do edital</h2><div style="height:12px"></div><div class="grid g4" style="gap:10px">
+    <div class="field"><label>Nome</label><input id="impNome" value="${esc(I.nome || '')}" placeholder="Ex.: TRT 2ª Região — Analista"></div>
+    <div class="field"><label>Banca</label><input id="impBanca" value="${esc(I.banca || '')}"></div>
+    <div class="field"><label>Órgão</label><input id="impOrgao" value="${esc(I.orgao || '')}"></div>
+    <div class="field"><label>Cargo</label><input id="impCargo" value="${esc(I.cargo || '')}"></div></div>
+    ${I.banca ? '<div class="hint" style="margin-top:6px">Banca identificada no texto. Confira.</div>' : ''}</div>`;
+  if (!I.res.length) return html + vazio('<b>Não encontrei matérias neste texto.</b> Tente colar só o trecho de conteúdos programáticos, com os nomes das matérias em maiúsculas.', '<button class="btn sm" data-a="voltarImport">Tentar de novo</button>');
+  html += `<div class="card"><div class="card-h"><h2>Revise as matérias</h2><span class="muted small">${sel.length} de ${I.res.length} selecionadas · ${sum(sel.map(m => m.topicos.length))} tópicos</span></div>
+   <p class="hint" style="margin-top:-6px">Desmarque o que não é do seu cargo, corrija nomes e ajuste os tópicos (um por linha). O peso define com que frequência a matéria aparece no plano.</p>`;
+  for (const g of grupos) {
+    const ms = I.res.map((m, i) => [m, i]).filter(([m]) => m.grupo === g);
+    html += `<div class="mt">${g ? `<label class="row" style="gap:8px;margin-bottom:6px"><input type="checkbox" data-c="impGrupo" data-g="${esc(g)}" ${ms.every(([m]) => m.sel) ? 'checked' : ''}><span class="label" style="margin:0">${esc(g)}</span></label>` : ''}`;
+    for (const [m, i] of ms) {
+      html += `<div class="topic" style="flex-wrap:wrap"><input type="checkbox" ${m.sel ? 'checked' : ''} data-c="impSel" data-i="${i}" aria-label="Incluir"><input value="${esc(m.nome)}" data-i2="impNomeMat" data-i="${i}" class="grow" style="max-width:420px"><label class="row small muted" style="gap:6px">peso<input type="number" min="0.5" max="5" step="0.5" value="${m.peso}" data-i2="impPeso" data-i="${i}" style="width:70px"></label><span class="tag">${m.topicos.length} tópicos</span>
+      <details style="flex-basis:100%"><summary>Ver e editar tópicos</summary><textarea rows="8" data-i2="impTop" data-i="${i}" style="margin-top:8px">${esc(m.topicos.join('\n'))}</textarea></details></div>`;
+    }
+    html += '</div>';
+  }
+  html += `<div class="row mt2"><button class="btn primary" data-a="confirmarImport">Salvar edital</button><button class="btn ghost" data-a="voltarImport">Analisar outro texto</button></div></div>`;
+  return html;
+}
+function telaEdital(e) {
+  const p = progressoEdital(e);
+  let html = `<button class="btn sm ghost" data-a="fecharEdital" style="margin-bottom:10px">‹ Editais</button>` + cab(e.id === S.editalAtivo ? 'Edital ativo' : 'Edital', esc(e.nome), `${p.total} tópicos · ${p.vistos} estudados · ${p.rev} revisados · ${p.dom} dominados`);
+  html += `<div class="grid g2"><div class="card"><h2>Informações</h2><div style="height:12px"></div><div class="grid g2" style="gap:10px">
+    <div class="field"><label>Nome</label><input value="${esc(e.nome)}" data-c="edCampo" data-f="nome"></div>
+    <div class="field"><label>Banca</label><input value="${esc(e.banca || '')}" data-c="edCampo" data-f="banca"></div>
+    <div class="field"><label>Órgão</label><input value="${esc(e.orgao || '')}" data-c="edCampo" data-f="orgao"></div>
+    <div class="field"><label>Cargo</label><input value="${esc(e.cargo || '')}" data-c="edCampo" data-f="cargo"></div></div>
+    <div class="row mt">${e.id !== S.editalAtivo ? `<button class="btn sm primary" data-a="ativarEdital" data-id="${e.id}">Usar no plano</button>` : '<span class="tag acc">Usado no plano</span>'}<button class="btn sm ghost" data-a="delEdital" data-id="${e.id}">Excluir edital</button></div></div>
+  <div class="card"><h2>Datas</h2><p class="hint" style="margin:4px 0 10px">Separe o que é estimativa do que já foi publicado oficialmente.</p>
+    ${(e.datas || []).length ? `<div class="list">${e.datas.slice().sort((a, b) => a.data < b.data ? -1 : 1).map(d => `<div class="item"><div class="time">${D.br(d.data)}</div><div class="grow t">${esc(d.rotulo)}</div><button class="tag ${d.status === 'confirmada' ? 'solid' : 'est'}" style="cursor:pointer" data-a="toggleData" data-id="${d.id}" title="Alternar estimada/confirmada">${d.status === 'confirmada' ? 'Confirmada' : 'Estimada'}</button><button class="x" data-a="delData" data-id="${d.id}" aria-label="Remover">×</button></div>`).join('')}</div>` : '<p class="muted small" style="margin:0">Nenhuma data cadastrada.</p>'}
+    <form data-f="data" class="row mt"><input name="rotulo" required placeholder="Ex.: Prova objetiva" class="grow" style="min-width:140px" list="rotulos"><datalist id="rotulos"><option>Publicação do edital</option><option>Inscrições</option><option>Prova objetiva</option><option>Prova discursiva</option><option>Resultado</option></datalist><input name="data" type="date" required style="max-width:160px"><select name="status" style="max-width:140px"><option value="estimada">Estimada</option><option value="confirmada">Confirmada</option></select><button class="btn sm">Adicionar</button></form></div></div>`;
+  const compat = compatTopicos(e);
+  const noPlano = {};
+  if (e.id === S.editalAtivo) { const P = plano(); for (const [d, x] of Object.entries(P.dias)) for (const it of x.itens) if (it.tipo === 'estudo' && !noPlano[it.topicoId]) noPlano[it.topicoId] = d; }
+  html += `<div class="card mt"><div class="card-h"><h2>Matérias e tópicos</h2><button class="btn sm" data-a="addMat">Nova matéria</button></div>`;
+  if (!e.materias.length) html += vazio('Nenhuma matéria.');
+  for (const m of e.materias) {
+    const vis = m.topicos.filter(t => t.estado > 0).length, aberto = UI.matAbertas.has(m.id);
+    html += `<div class="${aberto ? 'open' : ''}" style="border-top:1px solid var(--line2);padding:12px 0"><div class="mat-h" data-a="togMat" data-id="${m.id}">${ic('chev', 'ic chev')}<div class="grow"><div class="t" style="font-weight:600">${esc(m.nome)}</div><div class="bar" style="margin-top:6px;max-width:320px"><i style="width:${pct(vis, m.topicos.length) || 0}%"></i></div></div><span class="muted small">${vis}/${m.topicos.length}</span></div>`;
+    if (aberto) {
+      html += `<div style="padding:10px 0 0 30px"><div class="row small" style="margin-bottom:6px"><label class="row" style="gap:6px">Nome <input value="${esc(m.nome)}" data-c="matCampo" data-id="${m.id}" data-f="nome" style="width:260px"></label><label class="row" style="gap:6px">Peso <input type="number" min="0.5" max="5" step="0.5" value="${m.peso || 1}" data-c="matCampo" data-id="${m.id}" data-f="peso" style="width:70px"></label><button class="btn sm ghost" data-a="delMat" data-id="${m.id}">Excluir matéria</button></div>`;
+      html += m.topicos.map(t => `<div class="topic"><div class="tt">${esc(t.titulo)}<div class="row small" style="gap:6px;margin-top:3px">${t.estudadoEm ? `<span class="muted">estudado em ${D.br(t.estudadoEm)}</span>` : noPlano[t.id] ? `<span class="muted">no plano: ${DIAS[D.dow(noPlano[t.id])]} ${D.curto(noPlano[t.id])}</span>` : ''}${compat[t.id] ? `<span class="tag ${compat[t.id].tipo === 'compativel' ? 'acc' : 'est'}" title="${esc(compat[t.id].title)}">${compat[t.id].txt}</span>` : ''}</div></div><div class="seg">${['Estudado', 'Revisado', 'Dominado'].map((n, i) => `<button class="${(t.estado || 0) >= i + 1 ? 'on' : ''}" data-a="estado" data-id="${t.id}" data-n="${i + 1}">${n}</button>`).join('')}</div><button class="x" data-a="delTop" data-id="${t.id}" aria-label="Remover tópico">×</button></div>`).join('');
+      html += `<form data-f="topico" data-id="${m.id}" class="row" style="margin-top:10px"><input name="t" class="grow" required placeholder="Novo tópico"><button class="btn sm">Adicionar</button></form></div>`;
+    }
+    html += '</div>';
+  }
+  return html + '</div>';
+}
+
+TELAS.revisoes = () => {
+  const hoje = D.today();
+  const rs = S.revisoes.filter(r => achar(r.topicoId));
+  const pend = rs.filter(r => !r.feita).sort((a, b) => a.data < b.data ? -1 : 1);
+  const atras = pend.filter(r => r.data < hoje), dHoje = pend.filter(r => r.data === hoje), prox = pend.filter(r => r.data > hoje && D.diff(hoje, r.data) <= 7);
+  const re = revEmDia();
+  const linha = (r, acoes = true) => { const f = achar(r.topicoId); return `<div class="item"><div class="grow"><div class="t small">${esc(f.t.titulo)}</div><div class="s">${esc(f.m.nome)} · estudado em ${D.br(f.t.estudadoEm || r.base)}${r.data < hoje ? ` · <b>${D.diff(r.data, hoje)}d de atraso</b>` : ''}</div></div><span class="tag ${r.data <= hoje ? 'acc' : ''}">${r.tipo} · ${D.curto(r.data)}</span>${acoes ? `<a class="btn sm ghost" href="#estudar" data-a="estudarRev" data-id="${r.id}">Estudar</a><button class="btn sm" data-a="revFeita" data-id="${r.id}">Feita</button>` : ''}</div>`; };
+  let html = cab('Memória', 'Revisões', 'D+1, D+7 e D+30 de cada tópico que você estuda, calculados automaticamente. Antes de conferir a resposta, puxe da memória.');
+  html += `<div class="grid g4" style="margin-bottom:16px">${stat('Atrasadas', String(atras.length), 'entram primeiro no plano')}${stat('Para hoje', String(dHoje.length), 'também aparecem no Início')}${stat('Próximos 7 dias', String(prox.length), 'já previstas')}${stat('Em dia', re ? re.pct + '%' : null, re ? `${re.ok} de ${re.n} feitas no prazo` : 'nenhuma revisão vencida ainda')}</div>`;
+  if (!rs.length) return html + vazio('<b>Nenhuma revisão ainda.</b> Elas aparecem quando você estuda um tópico.');
+  const agora = [...atras, ...dHoje];
+  html += `<div class="grid g2"><div class="card"><div class="card-h"><h2>Para fazer agora</h2><span class="muted small">${agora.length}</span></div>${agora.length ? `<div class="list">${agora.map(r => linha(r)).join('')}</div>` : '<p class="muted small" style="margin:0">Tudo em dia.</p>'}</div>
+    <div class="card"><div class="card-h"><h2>Nos próximos 7 dias</h2><span class="muted small">${prox.length}</span></div>${prox.length ? `<div class="list">${prox.map(r => linha(r, false)).join('')}</div>` : '<p class="muted small" style="margin:0">Nada nos próximos dias.</p>'}</div></div>`;
+  html += `<div class="card mt"><h2>Ciclos</h2><div style="height:10px"></div><div class="grid g3">${INTERVALOS.map(([tp]) => { const n = rs.filter(r => r.tipo === tp), f = n.filter(r => r.feita).length; return `<div><div class="row between small"><b>${tp}</b><span class="muted">${f}/${n.length} feitas</span></div><div class="bar" style="margin-top:6px"><i style="width:${pct(f, n.length) || 0}%"></i></div></div>`; }).join('')}</div></div>`;
+  return html;
+};
+
+const CAIXAS = {
+  naosabia: { n: 1, nome: 'Não sabia', acao: 'Volte à fonte.' },
+  lierrado: { n: 2, nome: 'Li errado', acao: 'Treine o comando da questão.' },
+  banca: { n: 3, nome: 'A banca enganou', acao: 'Anote só a palavra que enganou.' },
+};
+const TRUQUES = ['Trocou quem faz', 'Trocou prazo', 'Palavra absoluta virando regra', 'Inverteu requisito', 'Contrariou jurisprudência', 'Outro'];
+TELAS.erros = () => {
+  const ed = ativo(), hoje = D.today();
+  let html = cab('Aprendizado', 'Caderno de erros', 'Registre o que pensou, o que era certo e a fonte. Com o tempo, o caderno mostra seu padrão de erro. Na véspera da prova, leia toda a caixa 3.');
+  const cont = {}; for (const e of S.erros) cont[e.caixa] = (cont[e.caixa] || 0) + 1;
+  const tq = {}; for (const e of S.erros) if (e.caixa === 'banca' && e.truque) tq[e.truque] = (tq[e.truque] || 0) + 1;
+  html += `<div class="grid split-l"><div class="card"><h2>Anotar um erro</h2><div style="height:12px"></div><form data-f="erro" class="stack" style="gap:12px">
+    <div class="grid g2" style="gap:10px"><div class="field"><label>Data</label><input type="date" name="data" value="${hoje}" required></div>
+    <div class="field"><label>Matéria</label>${ed && ed.materias.length ? `<select name="materiaId" data-c="erroMat"><option value="">Selecione</option>${matOptions(ed)}</select>` : '<input disabled placeholder="Importe um edital">'}</div></div>
+    <div class="field"><label>Tópico</label><select name="topicoId" id="erroTop"><option value="">—</option></select></div>
+    <div class="field"><label>Item (prova e número)</label><input name="item" maxlength="120" placeholder="Ex.: PGE-RJ 2022, item 84"></div>
+    <div class="field"><label>Afirmação ou enunciado (opcional)</label><textarea name="enunciado" rows="2"></textarea></div>
+    <div class="field"><label>O que eu pensei</label><textarea name="pensei" rows="2" required></textarea></div>
+    <div class="field"><label>O que era certo</label><textarea name="certo" rows="2" required></textarea></div>
+    <div class="field"><label>Fonte</label><input name="fonte" maxlength="160" placeholder="Ex.: art. 37, §6º, CF; Súmula 473 STF"></div>
+    <div class="field"><label>Caixa</label><div class="pill-choice">${Object.entries(CAIXAS).map(([k, c], i) => `<label><input type="radio" name="caixa" value="${k}" ${i === 0 ? 'checked' : ''} data-c="erroCaixa">${c.n} · ${c.nome}</label>`).join('')}</div><div class="hint" id="cxHint">${CAIXAS.naosabia.acao}</div></div>
+    <div class="grid g2 hide" style="gap:10px" id="truqueBox"><div class="field"><label>Truque da banca</label><select name="truque">${TRUQUES.map(t => `<option>${t}</option>`).join('')}</select></div><div class="field"><label>Palavra que enganou</label><input name="palavra" maxlength="60" placeholder="Ex.: sempre, vedado, 10 dias"></div></div>
+    <div class="row"><button class="btn primary">Salvar erro</button><label class="row small" style="gap:6px"><input type="checkbox" name="card"> Criar card para o Anki</label></div></form></div>
+  <div class="stack"><div class="card"><h2>O que os erros dizem</h2><div class="list mt">${Object.entries(CAIXAS).map(([k, c]) => `<button class="item" style="width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;cursor:pointer;${UI.erroFiltro === k ? 'color:var(--accent)' : ''}" data-a="filtroErro" data-k="${k}"><div class="grow"><div class="t small">Caixa ${c.n} · ${c.nome}</div><div class="s">${c.acao}</div></div><b>${cont[k] || 0}</b></button>`).join('')}</div></div>
+    <div class="card"><h2>Truques da banca que te pegaram</h2><div class="list mt">${TRUQUES.filter(t => t !== 'Outro' || tq[t]).map(t => `<div class="item small"><div class="grow">${t}</div><b>${tq[t] || 0}</b></div>`).join('')}</div></div></div></div>`;
+  const lista = S.erros.filter(e => !UI.erroFiltro || e.caixa === UI.erroFiltro).slice().sort((a, b) => a.data < b.data ? 1 : -1);
+  html += `<div class="card mt"><div class="card-h"><h2>${UI.erroFiltro ? 'Caixa ' + CAIXAS[UI.erroFiltro].n + ' · ' + CAIXAS[UI.erroFiltro].nome : 'Todos os erros'}</h2><div class="row" style="gap:6px">${UI.erroFiltro !== 'banca' ? '<button class="btn sm" data-a="filtroErro" data-k="banca">Ler a caixa 3</button>' : ''}${UI.erroFiltro ? '<button class="btn sm ghost" data-a="filtroErro" data-k="">Ver todos</button>' : `<span class="muted small">${S.erros.length} no total</span>`}</div></div>
+    ${lista.length ? `<div class="list">${lista.map(e => `<div class="item" style="align-items:flex-start"><div class="grow"><div class="row" style="gap:6px;margin-bottom:4px"><span class="tag acc">Caixa ${CAIXAS[e.caixa]?.n || '?'}</span>${e.truque && e.caixa === 'banca' ? `<span class="tag">${esc(e.truque)}</span>` : ''}<span class="muted small">${D.br(e.data)} · ${e.materiaId ? esc(nomeMat(e.materiaId)) : 'sem matéria'}${e.item ? ' · ' + esc(e.item) : ''}</span></div>${e.caixa === 'banca' && e.palavra ? `<div class="small">Palavra que enganou: <b>${esc(e.palavra)}</b></div>` : ''}${e.enunciado ? `<div class="small ink2">${esc(e.enunciado)}</div>` : ''}<div class="small muted">Pensei: ${esc(e.pensei)}</div><div class="small"><b>Certo:</b> ${esc(e.certo)}</div>${e.fonte ? `<div class="small muted">Fonte: ${esc(e.fonte)}</div>` : ''}</div><div class="stack" style="gap:6px"><button class="btn sm" data-a="erroCard" data-id="${e.id}">Card</button><button class="x" data-a="delErro" data-id="${e.id}" aria-label="Remover">×</button></div></div>`).join('')}</div>` : vazio('Nenhum erro registrado' + (UI.erroFiltro ? ' nesta caixa.' : '.'))}</div>`;
+  return html;
+};
+
+TELAS.cards = () => {
+  const ed = ativo(), I = UI.ia;
+  const novos = S.cards.filter(c => !c.exportadoEm).length;
+  let html = cab('Memorização', 'Anki', 'Gere, confira e guarde cards. A IA sugere, você decide o que vale a pena decorar. Depois exporte para o Anki, que cuida da repetição espaçada.');
+  html += `<div class="grid g2"><div class="card"><h2>Gerar cards com IA</h2><p class="hint" style="margin:4px 0 12px">Cole um artigo de lei, uma tese ou os erros da semana. A plataforma monta o pedido; você cola no ChatGPT ou no Claude, traz a resposta de volta e confere card a card antes de guardar.</p>
+    <div class="stack" style="gap:10px"><div class="field"><label>Matéria</label><select id="iaMat" data-c="iaMat"><option value="">—</option>${matOptions(ed, I.mat)}</select></div>
+    <div class="field"><label>Texto</label><textarea id="iaTxt" rows="6" data-i2="iaTxt" placeholder="Cole aqui o texto-base">${esc(I.txt)}</textarea></div>
+    <div class="row"><button class="btn primary sm" data-a="iaPrompt">1. Copiar pedido para a IA</button><button class="btn sm ghost" data-a="iaErros">Usar erros da semana</button></div>
+    <div class="field"><label>2. Cole a resposta da IA</label><textarea id="iaResp" rows="5" data-i2="iaResp" placeholder="Uma linha por card: FRENTE || VERSO || FONTE">${esc(I.resp)}</textarea></div>
+    <button class="btn sm" data-a="iaRevisar" style="align-self:flex-start">3. Conferir cards</button></div>
+    ${I.props ? `<div class="mt">${I.props.length ? `<div class="label">Confira antes de guardar (${I.props.filter(p => p.sel).length} selecionados)</div>${I.props.map((p, i) => `<div class="topic" style="align-items:flex-start"><input type="checkbox" ${p.sel ? 'checked' : ''} data-c="iaSel" data-i="${i}" style="margin-top:12px"><div class="grow stack" style="gap:6px"><textarea rows="2" data-i2="iaF" data-i="${i}" style="min-height:0">${esc(p.frente)}</textarea><textarea rows="2" data-i2="iaV" data-i="${i}" style="min-height:0">${esc(p.verso)}</textarea>${p.fonte ? `<div class="hint">Fonte: ${esc(p.fonte)}</div>` : ''}</div></div>`).join('')}<div class="row mt"><button class="btn primary" data-a="iaGuardar">Guardar selecionados</button><button class="btn ghost" data-a="iaLimpar">Descartar</button></div>` : vazio('Não reconheci cards na resposta. Cada linha precisa ter FRENTE || VERSO.')}</div>` : ''}</div>
+  <div class="card"><h2>Card feito à mão</h2><div style="height:12px"></div><form data-f="card" class="stack" style="gap:10px">
+    <div class="field"><label>Frente</label><textarea name="frente" rows="2" required></textarea></div>
+    <div class="field"><label>Verso</label><textarea name="verso" rows="2" required></textarea></div>
+    <div class="grid g3" style="gap:10px"><div class="field"><label>Fonte</label><input name="fonte" maxlength="120"></div><div class="field"><label>Armadilha</label><input name="armadilha" maxlength="120"></div><div class="field"><label>Tipo</label><select name="tipo"><option value="pergunta">Pergunta</option><option value="certo-errado">Certo ou errado</option><option value="lacuna">Lacuna</option></select></div></div>
+    <div class="field"><label>Matéria</label><select name="materiaId"><option value="">—</option>${matOptions(ed)}</select></div>
+    <button class="btn primary" style="align-self:flex-start">Guardar card</button></form>
+    <div class="label mt2">Exportar para o Anki</div><p class="hint" style="margin:0 0 10px">No Anki: Arquivo › Importar, escolha o arquivo e o baralho. Fonte e armadilha vão no verso; matéria e tipo viram tags.</p>
+    <div class="row"><button class="btn sm primary" data-a="exportCards" data-novos="1" ${novos ? '' : 'disabled'}>Exportar os novos (${novos})</button><button class="btn sm ghost" data-a="exportCards" ${S.cards.length ? '' : 'disabled'}>Exportar todos</button></div></div></div>`;
+  html += `<div class="card mt"><div class="card-h"><h2>Seus cards (${S.cards.length})</h2></div>${S.cards.length ? `<div class="list">${S.cards.slice().reverse().map(c => `<div class="item" style="align-items:flex-start"><div class="grow"><div class="t small">${esc(c.frente)}</div><div class="small ink2">${esc(c.verso)}</div><div class="muted small">${[c.materiaId && nomeMat(c.materiaId), c.fonte && 'Fonte: ' + c.fonte, c.armadilha && 'Armadilha: ' + c.armadilha].filter(Boolean).map(esc).join(' · ')}${c.exportadoEm ? ' · exportado em ' + D.br(c.exportadoEm) : ' · ainda não exportado'}</div></div><button class="x" data-a="delCard" data-id="${c.id}" aria-label="Remover">×</button></div>`).join('')}</div>` : vazio('Nenhum card ainda.')}</div>`;
+  return html;
+};
+
+TELAS.comparativo = () => {
+  let html = cab('Análise', 'Comparativo', 'Editais lado a lado, matéria por matéria. Núcleo A é o que todos cobram; núcleo B, o que mais de um cobra. Estudar uma vez e servir para várias provas é o que faz o plano caber.');
+  if (S.editais.length < 2) return html + vazio('<b>É preciso ter pelo menos dois editais.</b> Importe outro edital para comparar.', '<a class="btn sm" href="#editais">Ir para Editais</a>');
+  if (!UI.cmpSel) UI.cmpSel = S.editais.slice(0, 4).map(e => e.id);
+  let sel = S.editais.filter(e => UI.cmpSel.includes(e.id));
+  if (sel.length < 2) { sel = S.editais.slice(0, 2); UI.cmpSel = sel.map(e => e.id); }
+  const base = sel.find(e => e.id === S.editalAtivo) || sel[0];
+  const C = comparar(sel, base);
+  html += `<div class="card" style="margin-bottom:16px"><div class="row between"><div class="row">${S.editais.map(e => `<label class="row small" style="gap:6px"><input type="checkbox" data-c="cmpSel" value="${e.id}" ${UI.cmpSel.includes(e.id) ? 'checked' : ''}>${esc(e.nome)}</label>`).join('')}</div>
+    <label class="row small" style="gap:6px"><input type="checkbox" data-c="priorComum" ${S.rotina.priorizarComum ? 'checked' : ''}> Priorizar no plano o núcleo A, depois o B</label></div></div>`;
+  html += `<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:16px">
+    ${stat('Compatível', String(C.compat), `tópicos de ${esc(base.nome)} que os outros também cobram`)}
+    ${stat('Diferença', String(C.dif), 'tópicos em matéria comum, mas com pedaço diferente')}
+    ${sel.map(e => stat('Só ' + esc(e.nome), String(C.so[e.id] || 0), 'tópicos de matérias que só ele cobra')).join('')}</div>`;
+  html += `<div class="card"><h2>Matéria por matéria</h2><div style="height:10px"></div><div class="tablewrap"><table><thead><tr><th>Matéria</th>${sel.map(e => `<th>${esc(e.nome)}</th>`).join('')}<th>No plano</th></tr></thead><tbody>${C.linhas.map(l => `<tr><td><b>${esc(l.nome)}</b></td>${sel.map(e => `<td>${l.por[e.id] ? `<span class="tag acc">Sim · ${l.por[e.id].topicos.length}</span>` : '<span class="tag est">Não</span>'}</td>`).join('')}<td>${l.nucleo === 'A' ? '<span class="tag solid">Núcleo A</span>' : l.nucleo === 'B' ? '<span class="tag acc">Núcleo B</span>' : `<span class="tag">Só ${esc(l.so)}</span>`}</td></tr>`).join('')}</tbody></table></div>
+    <p class="hint mt" style="margin-bottom:0">Matérias são casadas pelo nome (ignorando "Noções de" e acentos) e os tópicos pela semelhança das palavras. É uma estimativa: confira no texto dos editais. Na tela de cada edital, os tópicos mostram a tag compatível ou diferença.</p></div>`;
+  return html;
+};
+function comparar(sel, base) {
+  const mapa = new Map();
+  for (const e of sel) for (const m of e.materias) { const k = normMat(m.nome); if (!mapa.has(k)) mapa.set(k, { nome: m.nome, por: {} }); if (!mapa.get(k).por[e.id]) mapa.get(k).por[e.id] = m; }
+  const linhas = [...mapa.values()].map(l => { const n = sel.filter(e => l.por[e.id]).length; return { ...l, n, nucleo: n === sel.length ? 'A' : n >= 2 ? 'B' : null, so: n === 1 ? sel.find(e => l.por[e.id]).nome : '' }; })
+    .sort((a, b) => b.n - a.n || a.nome.localeCompare(b.nome));
+  let compat = 0, dif = 0; const so = {};
+  for (const l of linhas) {
+    if (l.n === 1) { const e = sel.find(x => l.por[x.id]); so[e.id] = (so[e.id] || 0) + l.por[e.id].topicos.length; continue; }
+    const mb = l.por[base.id]; if (!mb) continue;
+    const outros = sel.filter(e => e.id !== base.id && l.por[e.id]).map(e => l.por[e.id].topicos.map(t => palavras(t.titulo)));
+    for (const t of mb.topicos) { const w = palavras(t.titulo); if (outros.every(ws => ws.some(x => sim(w, x) >= 0.4))) compat++; else dif++; }
+  }
+  return { linhas, compat, dif, so };
+}
+function compatTopicos(e) {
+  const outros = S.editais.filter(o => o.id !== e.id);
+  const res = {};
+  if (!outros.length) return res;
+  for (const m of e.materias) {
+    const k = normMat(m.nome);
+    const oms = outros.map(o => ({ o, m: o.materias.find(x => normMat(x.nome) === k) })).filter(x => x.m).map(x => ({ nome: x.o.nome, ws: x.m.topicos.map(t => palavras(t.titulo)) }));
+    if (!oms.length) continue;
+    for (const t of m.topicos) {
+      const w = palavras(t.titulo);
+      const com = oms.filter(o => o.ws.some(x => sim(w, x) >= 0.4)).map(o => o.nome);
+      res[t.id] = com.length === oms.length ? { tipo: 'compativel', txt: 'compatível', title: 'Também em: ' + com.join(', ') } : { tipo: 'diferenca', txt: 'diferença', title: oms.filter(o => !com.includes(o.nome)).map(o => o.nome).join(', ') + ' cobra um pedaço diferente' };
+    }
+  }
+  return res;
+}
+
+TELAS.dados = () => {
+  const P = S.perfil;
+  const tam = new Blob([JSON.stringify(S)]).size;
+  let html = cab('Configuração', 'Dados e backup', 'Seus dados ficam salvos neste navegador. Baixe cópias de segurança com frequência — elas também servem para levar tudo para outro aparelho.');
+  html += `<div class="grid g2"><div class="card"><h2>Sobre mim</h2><div style="height:12px"></div><form data-f="perfil" class="stack" style="gap:12px">
+    <div class="field"><label>Nome</label><input name="nome" value="${esc(P.nome)}" maxlength="60"></div>
+    <div class="field"><label>Concurso(s)</label><input name="concursos" value="${esc(P.concursos)}" maxlength="120" placeholder="Ex.: TRT, TRF"></div>
+    <div class="field"><label>Banca</label><input name="banca" value="${esc(P.banca)}" maxlength="60"></div>
+    <div class="field"><label>Rotina de trabalho</label><input name="trabalho" value="${esc(P.trabalho)}" maxlength="120" placeholder="Ex.: 8h às 17h, presencial"></div>
+    <div class="field"><label>Horas por dia útil para estudar</label><input name="horasDia" value="${esc(P.horasDia)}" maxlength="10"><div class="hint">Referência pessoal. O limite real do plano vem da janela de estudo em Minha rotina.</div></div>
+    <button class="btn primary" style="align-self:flex-start">Salvar</button></form></div>
+  <div class="stack"><div class="card"><h2>Cópia de segurança</h2><p class="ink2 small" style="margin:6px 0 14px">Último backup: <b>${S.ultimoBackup ? D.br(S.ultimoBackup.slice(0, 10)) : 'nunca'}</b> · dados ocupam ${(tam / 1024).toFixed(1)} KB</p>
+    <div class="row"><button class="btn primary" data-a="backup">Baixar backup</button><button class="btn" data-a="restaurar">Restaurar backup</button></div>
+    ${localStorage.getItem(KEY + '-anterior') ? '<p class="small mt" style="margin-bottom:0"><button class="linkbtn" data-a="desfazerRestauracao">Desfazer a última restauração</button></p>' : ''}</div>
+  <div class="card"><h2>Resumo</h2><div class="list mt small">${[['Editais', S.editais.length], ['Sessões registradas', S.sessoes.length], ['Revisões', S.revisoes.length], ['Erros', S.erros.length], ['Cards', S.cards.length], ['Compromissos', S.compromissos.length]].map(([l, n]) => `<div class="item"><div class="grow">${l}</div><b>${n}</b></div>`).join('')}</div></div>
+  <div class="card"><h2>Apagar tudo</h2><p class="ink2 small" style="margin:6px 0 12px">Remove todos os dados deste navegador. Baixe um backup antes.</p><button class="btn" data-a="apagarTudo">Apagar dados</button></div></div></div>`;
+  return html;
+};
+
+TELAS.estudar = () => {
+  const hoje = D.today(), ed = ativo(), P = plano(), dia = P.dias[hoje];
+  const itens = dia ? dia.itens.filter(x => !x.prevista) : [];
+  const E = UI.est;
+  if (E.sel === null || (E.sel !== 'outro' && !itens.some(x => x.key === E.sel) && !(E.sel || '').startsWith('r:'))) E.sel = itens[0] ? itens[0].key : 'outro';
+  let extraRev = '';
+  if (E.sel.startsWith('r:') && !itens.some(x => x.key === E.sel)) {
+    const r = S.revisoes.find(x => 'r:' + x.id === E.sel);
+    if (r) extraRev = `<label class="choice"><input type="radio" name="sel" value="${E.sel}" checked data-c="estSel"><div class="grow"><div class="t">${esc(nomeTop(r.topicoId))}</div><div class="s small muted">${esc(nomeMat(r.materiaId))} · Revisão ${r.tipo}</div></div></label>`;
+  }
+  let html = cab('Sessão', 'Estudar', 'Escolha o que vai estudar, use o cronômetro e registre o resultado no fim.');
+  html += `<div class="grid split-l"><div class="stack">
+    <div class="card"><h2>O que estudar</h2><div style="height:12px"></div><div class="stack" style="gap:8px">
+      ${extraRev}${itens.map(x => `<label class="choice"><input type="radio" name="sel" value="${x.key}" ${E.sel === x.key ? 'checked' : ''} data-c="estSel"><div class="grow"><div class="t">${esc(nomeTop(x.topicoId))}</div><div class="small muted">${esc(nomeMat(x.materiaId))} · ${x.tipo === 'revisao' ? 'Revisão ' + x.rtipo : 'Estudo'} · ${hm(x.inicio)}–${hm(x.fim)}</div></div></label>`).join('')}
+      <label class="choice"><input type="radio" name="sel" value="outro" ${E.sel === 'outro' ? 'checked' : ''} data-c="estSel"><div class="grow"><div class="t">Outro conteúdo</div><div class="small muted">Escolha matéria e tópico</div></div></label>
+      ${E.sel === 'outro' ? (ed && ed.materias.length ? `<div class="grid g2" style="gap:10px"><select id="estMat" data-c="estMat" aria-label="Matéria"><option value="">Matéria</option>${matOptions(ed, E.matId)}</select><select id="estTop" aria-label="Tópico"><option value="">Tópico (opcional)</option>${(ed.materias.find(m => m.id === E.matId)?.topicos || []).map(t => `<option value="${t.id}">${esc(t.titulo.slice(0, 90))}</option>`).join('')}</select></div>` : vazio('Importe um edital para escolher matérias.')) : ''}
+    </div>${!itens.length ? '<p class="hint mt">Nada planejado para agora: escolha o conteúdo livremente.</p>' : ''}</div>
+    ${S.rotina.passos.length ? `<div class="card"><h2>Passo a passo</h2><div class="steps mt">${S.rotina.passos.map((p, i) => `<label><input type="checkbox" ${E.passos[i] ? 'checked' : ''} data-c="passoChk" data-i="${i}"><span class="grow">${esc(p.t)}</span>${p.min ? `<span class="muted small">${p.min} min</span>` : ''}</label>`).join('')}</div></div>` : ''}
+  </div><div class="stack">
+    <div class="card" style="text-align:center"><div class="label">Cronômetro</div><div class="clock" id="clock">00:00</div><div class="row" style="justify-content:center;margin-top:16px" id="clockBtns"></div></div>
+    <div class="card"><h2>Registrar sessão</h2><div style="height:12px"></div><form data-f="sessao" class="stack" style="gap:12px">
+      <div class="grid g4" style="gap:10px"><div class="field"><label>Minutos</label><input name="minutos" id="minIn" type="number" min="1" max="720" required data-i2="minEdit"></div><div class="field"><label>Questões</label><input name="questoes" type="number" min="0" max="999" value="0"></div><div class="field"><label>Certos</label><input name="acertos" type="number" min="0" max="999" value="0"></div><div class="field"><label>Em branco</label><input name="branco" type="number" min="0" max="999" value="0"></div></div><div class="hint" style="margin-top:-4px">Errados = questões − certos − em branco.</div>
+      <div class="field"><label>Observações</label><input name="obs" maxlength="200"></div>
+      ${!E.sel.startsWith('r:') ? '<label class="row small" style="gap:8px"><input type="checkbox" name="estudado" checked> Marcar tópico como estudado (gera revisões D+1, D+7 e D+30)</label>' : '<p class="hint" style="margin:0">Ao salvar, esta revisão fica concluída.</p>'}
+      <button class="btn primary lg">Salvar sessão</button></form></div>
+  </div></div>`;
+  return html;
+};
+
+/* Cronômetro */
+let _tick = null;
+function elapsed() { const t = S.timer; if (!t) return 0; return (t.acc || 0) + (t.start ? Date.now() - t.start : 0); }
+function iniciarRelogio() { pararRelogio(); desenharRelogio(); _tick = setInterval(desenharRelogio, 1000); }
+function pararRelogio() { if (_tick) clearInterval(_tick); _tick = null; }
+function desenharRelogio() {
+  const el = $('#clock'); if (!el) return;
+  const ms = elapsed(), s = Math.floor(ms / 1000);
+  el.textContent = (s >= 3600 ? Math.floor(s / 3600) + ':' : '') + String(Math.floor(s / 60) % 60).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  const rodando = S.timer && S.timer.start;
+  const btns = $('#clockBtns');
+  const novo = rodando ? '<button class="btn primary" data-a="timer" data-o="pausar">Pausar</button>' : `<button class="btn primary" data-a="timer" data-o="iniciar">${ms ? 'Continuar' : 'Iniciar'}</button>`;
+  const html = novo + (ms ? '<button class="btn ghost" data-a="timer" data-o="zerar">Zerar</button>' : '');
+  if (btns && btns.dataset.h !== html) { btns.innerHTML = html; btns.dataset.h = html; }
+  const mi = $('#minIn');
+  if (mi && !UI.est.minEditado) mi.value = ms ? Math.max(1, Math.round(ms / 60000)) : '';
+}
+
+/* =========================================================
+   Ações
+   ========================================================= */
+const A = {
+  abrirMais() {
+    const r = rota();
+    $('#sheet').innerHTML = `<div class="sheet-ov" data-a="fecharMais"></div><div class="sheet" role="dialog" aria-label="Mais telas"><div class="grab"></div>${ROTAS.map(([k, n, i]) => `<a href="#${k}" class="${r === k ? 'on' : ''}" data-a="fecharMaisNav">${ic(i)}${n}</a>`).join('')}</div>`;
+  },
+  fecharMais() { $('#sheet').innerHTML = ''; },
+  fecharMaisNav(el) { $('#sheet').innerHTML = ''; location.hash = el.getAttribute('href'); },
+  fecharModalFora(el, e) { if (e.target === el) fecharModal(); },
+  fecharAviso() { mudar(s => { s.aviso = null; }); },
+  async perdiHoje() {
+    if (!await confirmar('Não vai estudar hoje?', 'O dia de hoje vira <b>descanso</b> e tudo o que estava planejado é redistribuído a partir de amanhã, dentro dos seus limites. Você pode desfazer no Calendário.', 'Replanejar')) return;
+    mudar(s => { s.modos[D.today()] = 'descanso'; });
+    toast('Plano refeito a partir de amanhã.');
+  },
+  autorizar(el) { const d = el.dataset.d, m = +el.dataset.m; mudar(s => { s.autorizacoes[d] = (s.autorizacoes[d] || 0) + m; }); toast(`+${dur(m)} autorizados em ${D.br(d)}.`); },
+  desautorizar(el) { mudar(s => { delete s.autorizacoes[el.dataset.d]; }); },
+  selDia(el) { UI.dia = el.dataset.d; render(); if (innerWidth <= 860) setTimeout(() => $('#calGrid > div:last-child')?.scrollIntoView({ behavior: 'smooth' }), 30); },
+  mes(el) { const [y, m] = UI.calMes.split('-').map(Number); const d = new Date(y, m - 1 + +el.dataset.n, 1); UI.calMes = D.fmt(d).slice(0, 7); render(); },
+  mesHoje() { UI.calMes = D.today().slice(0, 7); UI.dia = D.today(); render(); },
+  setModo(el) { const d = el.dataset.d, m = el.dataset.m; mudar(s => { if (m) s.modos[d] = m; else delete s.modos[d]; }); },
+  delComp(el) { mudar(s => { s.compromissos = s.compromissos.filter(c => c.id !== el.dataset.id); }); },
+  anoNav(el) { const n = +el.dataset.n; if (!n) UI.anoIni = D.today().slice(0, 7); else { const [y, m] = UI.anoIni.split('-').map(Number); UI.anoIni = D.fmt(new Date(y, m - 1 + n, 1)).slice(0, 7); } UI.anoMes = null; render(); },
+  anoMes(el) { UI.anoMes = el.dataset.m; render(); },
+  comecar(el) { UI.est = { sel: el.dataset.k || null, passos: {} }; if (rota() === 'estudar') render(); },
+  ajustarDia() { UI.dia = D.today(); UI.calMes = D.today().slice(0, 7); location.hash = '#calendario'; },
+  async ajustarPlano() {
+    const ed = ativo(); if (!ed) return;
+    const tipo = S.metaTipo || (/cebraspe|cespe/i.test((ed.banca || '') + S.perfil.banca) ? 'liquido' : 'acertos');
+    const val = d => tipo === 'liquido' ? d.liq : d.pct;
+    const linhas = ed.materias.map(m => ({ m, d: desempenho(s => s.materiaId === m.id) }));
+    const aj = ajustesSugeridos(linhas, S.metaAcertos, val);
+    if (!aj.length) return;
+    if (!await confirmar('Ajustar o plano?', 'Estas matérias vão aparecer com mais frequência nas próximas semanas:<br><br>' + aj.map(a => `<b>${esc(a.m.nome)}</b>: peso ${a.de} → ${a.para} (${a.v}%)`).join('<br>') + '<br><br>O limite de horas de cada dia continua o mesmo.', 'Aplicar')) return;
+    mudar(() => { for (const a of aj) a.m.peso = a.para; });
+    toast('Plano ajustado.');
+  },
+  iaPrompt() {
+    const I = UI.ia; I.txt = $('#iaTxt').value; I.mat = $('#iaMat').value;
+    if (!I.txt.trim()) { toast('Cole um texto primeiro.'); return; }
+    const mat = I.mat ? nomeMat(I.mat) : 'não informada';
+    const prompt = `Crie flashcards para revisão de concurso público. Matéria: ${mat}.\nRegras:\n- Uma ideia por card. Frente curta: pergunta ou afirmação para julgar certo/errado.\n- Verso com a resposta e o fundamento.\n- Use SOMENTE o texto abaixo. Não invente artigos, súmulas ou prazos. Se faltar informação, não crie o card.\n- Destaque pegadinhas típicas de banca (prazo, competência, palavra absoluta).\n- Responda APENAS com linhas no formato: FRENTE || VERSO || FONTE\n\nTexto:\n${I.txt.trim()}`;
+    copiar(prompt).then(okc => {
+      modal(`<h2>Pedido para a IA</h2><p class="ink2 small">${okc ? 'Copiado. ' : ''}Cole no ChatGPT ou no Claude e traga a resposta de volta para o passo 2.</p><textarea rows="10" readonly style="font-size:12.5px">${esc(prompt)}</textarea><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn primary" data-a="fecharModalBtn">Ok</button></div>`, true);
+    });
+  },
+  fecharModalBtn() { fecharModal(); },
+  iaErros() {
+    const hoje = D.today(); const es = S.erros.filter(e => D.diff(e.data, hoje) <= 7);
+    if (!es.length) { toast('Nenhum erro registrado nos últimos 7 dias.'); return; }
+    UI.ia.txt = es.map(e => [e.item && 'Item: ' + e.item, e.enunciado && 'Enunciado: ' + e.enunciado, 'Pensei: ' + e.pensei, 'Certo: ' + e.certo, e.fonte && 'Fonte: ' + e.fonte, e.palavra && 'Palavra que enganou: ' + e.palavra].filter(Boolean).join(' | ')).join('\n');
+    render();
+  },
+  iaRevisar() {
+    const I = UI.ia; I.resp = $('#iaResp').value; I.mat = $('#iaMat').value;
+    I.props = I.resp.split('\n').map(l => l.replace(/^\s*(?:\d+[.)]|[-*•])\s*/, '').trim()).filter(l => l.includes('||') || l.includes('\t')).map(l => {
+      const p = l.split(l.includes('||') ? '||' : '\t').map(x => x.trim().replace(/^\*\*|\*\*$/g, ''));
+      return { sel: true, frente: p[0] || '', verso: p[1] || '', fonte: p[2] || '' };
+    }).filter(p => p.frente && p.verso && !/^frente$/i.test(p.frente));
+    render();
+  },
+  iaGuardar() {
+    const I = UI.ia; const sel = I.props.filter(p => p.sel && p.frente.trim() && p.verso.trim());
+    if (!sel.length) { toast('Nenhum card selecionado.'); return; }
+    mudar(s => { for (const p of sel) s.cards.push({ id: uid(), frente: p.frente.trim(), verso: p.verso.trim(), fonte: p.fonte, armadilha: '', tipo: 'pergunta', materiaId: I.mat || '', origem: 'ia', criadoEm: D.today(), exportadoEm: null }); });
+    UI.ia = { txt: '', resp: '', mat: I.mat, props: null }; render(); toast(sel.length === 1 ? '1 card guardado.' : `${sel.length} cards guardados.`);
+  },
+  iaLimpar() { UI.ia.props = null; render(); },
+  importarIcs() { $('#fileIcs').value = ''; $('#fileIcs').click(); },
+  async delIcs() { if (!await confirmar('Remover agenda importada?', 'Os compromissos que vieram do arquivo da agenda serão removidos. Os que você criou aqui continuam.', 'Remover')) return; mudar(s => { s.compromissos = s.compromissos.filter(c => c.origem !== 'ics'); }); },
+  bloquearDia(el) { const c = S.compromissos.find(x => x.id === el.dataset.id); mudar(() => { c.diaInteiro = !c.diaInteiro; }); },
+  delFase(el) { mudar(s => { s.fases = s.fases.filter(f => f.id !== el.dataset.id); }); },
+  addRot(el) { const k = el.dataset.k; mudar(s => { s.rotina[k].push({ id: uid(), inicio: '', fim: '', atividade: el.dataset.estudo ? 'Estudo' : '', estudo: !!el.dataset.estudo }); }); },
+  delRot(el) { const k = el.dataset.k; mudar(s => { s.rotina[k] = s.rotina[k].filter(r => r.id !== el.dataset.id); }); },
+  movPasso(el) { const i = +el.dataset.i, j = i + +el.dataset.n; mudar(s => { const p = s.rotina.passos; if (j < 0 || j >= p.length) return; [p[i], p[j]] = [p[j], p[i]]; }); },
+  delPasso(el) { mudar(s => { s.rotina.passos.splice(+el.dataset.i, 1); }); },
+  novoImport() { UI.imp = { texto: '', sub: false }; render(); },
+  cancelImport() { UI.imp = null; render(); },
+  voltarImport() { UI.imp.res = null; render(); },
+  async analisar() {
+    const I = UI.imp; I.texto = $('#impTxt').value; I.erro = '';
+    if (!I.texto.trim()) { I.erro = 'Envie um arquivo ou cole o texto do edital.'; render(); return; }
+    const r = Importer.analisar(I.texto, { subitens: I.sub });
+    I.res = r.materias; I.banca = I.banca || r.banca;
+    render();
+  },
+  confirmarImport() {
+    const I = UI.imp;
+    const nome = $('#impNome').value.trim() || 'Edital ' + (S.editais.length + 1);
+    const sel = I.res.filter(m => m.sel && m.nome.trim() && m.topicos.length);
+    if (!sel.length) { toast('Selecione ao menos uma matéria.'); return; }
+    const ed = { id: uid(), nome, banca: $('#impBanca').value.trim(), orgao: $('#impOrgao').value.trim(), cargo: $('#impCargo').value.trim(), criadoEm: D.today(), datas: [],
+      materias: sel.map(m => ({ id: uid(), nome: m.nome.trim(), peso: num(m.peso) || 1, topicos: m.topicos.map(t => ({ id: uid(), titulo: t, estado: 0, estudadoEm: null })) })) };
+    mudar(s => { s.editais.push(ed); if (!s.editalAtivo) s.editalAtivo = ed.id; });
+    UI.imp = null; UI.editalAberto = ed.id; render();
+    toast(`Edital salvo com ${ed.materias.length} matérias.`);
+  },
+  novoEditalManual() {
+    const ed = { id: uid(), nome: 'Novo edital', banca: '', orgao: '', cargo: '', criadoEm: D.today(), datas: [], materias: [] };
+    mudar(s => { s.editais.push(ed); if (!s.editalAtivo) s.editalAtivo = ed.id; });
+    UI.editalAberto = ed.id; render();
+  },
+  abrirEdital(el) { UI.editalAberto = el.dataset.id; render(); scrollTo(0, 0); },
+  fecharEdital() { UI.editalAberto = null; render(); },
+  ativarEdital(el) { mudar(s => { s.editalAtivo = el.dataset.id; }); toast('Plano atualizado para este edital.'); },
+  async delEdital(el) {
+    const e = S.editais.find(x => x.id === el.dataset.id);
+    if (!await confirmar('Excluir edital?', `"${esc(e.nome)}" e as revisões ligadas a ele serão removidos. Sessões registradas continuam no histórico.`, 'Excluir')) return;
+    mudar(s => { s.editais = s.editais.filter(x => x.id !== e.id); s.revisoes = s.revisoes.filter(r => r.editalId !== e.id); if (s.editalAtivo === e.id) s.editalAtivo = s.editais[0]?.id || null; });
+    UI.editalAberto = null; render();
+  },
+  togMat(el) { const id = el.dataset.id; UI.matAbertas.has(id) ? UI.matAbertas.delete(id) : UI.matAbertas.add(id); render(); },
+  addMat() { const e = S.editais.find(x => x.id === UI.editalAberto); const m = { id: uid(), nome: 'Nova matéria', peso: 1, topicos: [] }; mudar(() => { e.materias.push(m); }); UI.matAbertas.add(m.id); render(); },
+  async delMat(el) {
+    const f = acharMat(el.dataset.id); if (!await confirmar('Excluir matéria?', `"${esc(f.m.nome)}" e seus tópicos serão removidos.`, 'Excluir')) return;
+    mudar(() => { const ids = new Set(f.m.topicos.map(t => t.id)); f.e.materias = f.e.materias.filter(m => m !== f.m); S.revisoes = S.revisoes.filter(r => !ids.has(r.topicoId)); });
+  },
+  async estado(el) {
+    const id = el.dataset.id, n = +el.dataset.n; const f = achar(id); const novo = (f.t.estado || 0) === n ? n - 1 : n;
+    if (novo === 3) {
+      const acerto = S.sessoes.some(s => s.topicoId === id && num(s.acertos) > 0);
+      if ((f.t.estado || 0) < 2 || !acerto) {
+        if (!await confirmar('Marcar como dominado?', `Dominado deveria vir depois de revisar e acertar questões. Este tópico ainda ${(f.t.estado || 0) < 2 ? 'não foi revisado' : ''}${(f.t.estado || 0) < 2 && !acerto ? ' e ' : ''}${!acerto ? 'não tem acerto registrado' : ''}.`, 'Marcar mesmo assim')) return;
+      }
+    }
+    mudar(() => { definirEstado(id, novo); });
+  },
+  delTop(el) { const f = achar(el.dataset.id); mudar(() => { f.m.topicos = f.m.topicos.filter(t => t !== f.t); S.revisoes = S.revisoes.filter(r => r.topicoId !== f.t.id); }); },
+  toggleData(el) { const e = S.editais.find(x => x.id === UI.editalAberto); const d = e.datas.find(x => x.id === el.dataset.id); mudar(() => { d.status = d.status === 'confirmada' ? 'estimada' : 'confirmada'; }); },
+  delData(el) { const e = S.editais.find(x => x.id === UI.editalAberto); mudar(() => { e.datas = e.datas.filter(x => x.id !== el.dataset.id); }); },
+  revFeita(el) { mudar(() => concluirRevisao(el.dataset.id)); toast('Revisão concluída.'); },
+  estudarRev(el, e) { UI.est = { sel: 'r:' + el.dataset.id, passos: {} }; location.hash = '#estudar'; if (rota() === 'estudar') render(); },
+  filtroErro(el) { UI.erroFiltro = UI.erroFiltro === el.dataset.k ? '' : el.dataset.k; render(); },
+  delErro(el) { mudar(s => { s.erros = s.erros.filter(e => e.id !== el.dataset.id); }); },
+  erroCard(el) { const e = S.erros.find(x => x.id === el.dataset.id); mudar(s => { s.cards.push(cardDeErro(e)); }); toast('Card criado. Confira em Anki.'); },
+  delCard(el) { mudar(s => { s.cards = s.cards.filter(c => c.id !== el.dataset.id); }); },
+  exportCards(el) {
+    const so = !!el.dataset.novos; const cs = S.cards.filter(c => !so || !c.exportadoEm); if (!cs.length) return;
+    const limpa = s => String(s || '').replace(/\t/g, ' ').replace(/\r?\n/g, '<br>');
+    const slug = t => semAcento(t).replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+    const tag = c => [c.materiaId && slug(nomeMat(c.materiaId)), c.tipo && c.tipo !== 'pergunta' && slug(c.tipo), 'concurso'].filter(Boolean).join(' ');
+    const verso = c => limpa(c.verso) + (c.armadilha ? '<br><br><i>Armadilha:</i> ' + limpa(c.armadilha) : '') + (c.fonte ? '<br><small>Fonte: ' + limpa(c.fonte) + '</small>' : '');
+    const txt = '#separator:tab\n#html:true\n#tags column:3\n' + cs.map(c => [limpa(c.frente), verso(c), tag(c)].join('\t')).join('\n') + '\n';
+    baixar(txt, `cards-anki-${D.today()}.txt`, 'text/plain;charset=utf-8');
+    mudar(() => { for (const c of cs) c.exportadoEm = D.today(); });
+  },
+  backup() {
+    const dados = JSON.stringify({ app: 'guia-estudos', versao: 1, exportadoEm: new Date().toISOString(), dados: { ...S, timer: null } }, null, 1);
+    baixar(dados, `backup-estudos-${D.today()}.json`, 'application/json');
+    mudar(s => { s.ultimoBackup = new Date().toISOString(); });
+    toast('Backup baixado.');
+  },
+  restaurar() { $('#fileRestore').value = ''; $('#fileRestore').click(); },
+  desfazerRestauracao() {
+    const ant = localStorage.getItem(KEY + '-anterior'); if (!ant) return;
+    S = normalizar(JSON.parse(ant)); localStorage.removeItem(KEY + '-anterior'); salvar(); render(); toast('Restauração desfeita.');
+  },
+  async apagarTudo() {
+    if (!await confirmar('Apagar todos os dados?', 'Isso não pode ser desfeito. Recomendo baixar um backup antes.', 'Apagar tudo')) return;
+    S = novoEstado(); salvar(); UI.editalAberto = null; render(); toast('Dados apagados.');
+  },
+  timer(el) {
+    const o = el.dataset.o;
+    if (o === 'iniciar') S.timer = { acc: (S.timer && S.timer.acc) || 0, start: Date.now() };
+    if (o === 'pausar' && S.timer) S.timer = { acc: elapsed(), start: null };
+    if (o === 'zerar') { S.timer = null; UI.est.minEditado = false; }
+    salvar(); desenharRelogio();
+  },
+};
+const C = {
+  rotRow(el) {
+    const r = S.rotina[el.dataset.k].find(x => x.id === el.dataset.id); if (!r) return;
+    mudar(() => { r[el.dataset.f] = el.type === 'checkbox' ? el.checked : el.value; });
+  },
+  rotCfg(el) { mudar(s => { s.rotina[el.dataset.f] = num(el.value); }); },
+  descanso(el) { const i = +el.dataset.i; mudar(s => { const d = s.rotina.descanso; if (el.checked) { if (!d.includes(i)) d.push(i); } else s.rotina.descanso = d.filter(x => x !== i); }); },
+  impSub(el) { UI.imp.sub = el.checked; },
+  async impFile(el) {
+    const f = el.files[0]; if (!f) return;
+    const I = UI.imp; I.erro = ''; I.nome = I.nome || f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ');
+    try {
+      if (/\.pdf$/i.test(f.name) || f.type === 'application/pdf') {
+        I.status = 'Lendo PDF…'; render();
+        I.texto = await Importer.lerPDF(f, (p, n) => { const h = document.querySelector('.hint'); if (h) h.textContent = `Lendo página ${p} de ${n}…`; });
+        if (I.texto.replace(/\s/g, '').length < 200) { I.erro = 'O PDF parece ser uma imagem escaneada (quase sem texto). Cole o texto manualmente.'; I.status = ''; render(); return; }
+      } else I.texto = await f.text();
+      I.status = `${f.name} carregado.`;
+      const r = Importer.analisar(I.texto, { subitens: I.sub }); I.res = r.materias; I.banca = I.banca || r.banca;
+    } catch (e) { I.erro = e.message || 'Não foi possível ler o arquivo.'; I.status = ''; }
+    render();
+  },
+  impSel(el) { UI.imp.res[+el.dataset.i].sel = el.checked; render(); },
+  impGrupo(el) { for (const m of UI.imp.res) if (m.grupo === el.dataset.g) m.sel = el.checked; render(); },
+  edCampo(el) { const e = S.editais.find(x => x.id === UI.editalAberto); mudar(() => { e[el.dataset.f] = el.value.trim(); }); },
+  matCampo(el) { const f = acharMat(el.dataset.id); mudar(() => { f.m[el.dataset.f] = el.dataset.f === 'peso' ? (num(el.value) || 1) : (el.value.trim() || f.m.nome); }); },
+  erroMat(el) { const ed = ativo(); const m = ed?.materias.find(x => x.id === el.value); $('#erroTop').innerHTML = '<option value="">—</option>' + (m ? m.topicos.map(t => `<option value="${t.id}">${esc(t.titulo.slice(0, 90))}</option>`).join('') : ''); },
+  cmpSel(el) { const id = el.value; UI.cmpSel = el.checked ? [...new Set([...(UI.cmpSel || []), id])] : (UI.cmpSel || []).filter(x => x !== id); render(); },
+  priorComum(el) { mudar(s => { s.rotina.priorizarComum = el.checked; }); toast(el.checked ? 'O plano começa pelo núcleo comum.' : 'Prioridade desligada.'); },
+  habito(el) { const d = D.today(); mudar(s => { const a = s.habitos[d] || []; s.habitos[d] = el.checked ? [...new Set([...a, el.dataset.id])] : a.filter(x => x !== el.dataset.id); }); },
+  erroCaixa(el) { $('#truqueBox').classList.toggle('hide', el.value !== 'banca'); $('#cxHint').textContent = CAIXAS[el.value].acao; },
+  iaMat(el) { UI.ia.mat = el.value; },
+  iaSel(el) { UI.ia.props[+el.dataset.i].sel = el.checked; },
+  compTipo() {},
+  estSel(el) { UI.est.sel = el.value; render(); },
+  estMat(el) { UI.est.matId = el.value; render(); },
+  passoChk(el) { UI.est.passos[+el.dataset.i] = el.checked; },
+};
+const I2 = {
+  impNomeMat(el) { UI.imp.res[+el.dataset.i].nome = el.value; },
+  impPeso(el) { UI.imp.res[+el.dataset.i].peso = num(el.value) || 1; },
+  impTop(el) { UI.imp.res[+el.dataset.i].topicos = el.value.split('\n').map(s => s.trim()).filter(Boolean); },
+  minEdit() { UI.est.minEditado = true; },
+  iaTxt(el) { UI.ia.txt = el.value; },
+  iaResp(el) { UI.ia.resp = el.value; },
+  iaF(el) { UI.ia.props[+el.dataset.i].frente = el.value; },
+  iaV(el) { UI.ia.props[+el.dataset.i].verso = el.value; },
+};
+const F = {
+  meta(f, fd) { const v = num(fd.get('meta')); mudar(s => { s.metaAcertos = v ? clamp(Math.round(v), 1, 100) : null; s.metaTipo = fd.get('tipo') || null; }); toast('Meta salva.'); },
+  comp(f, fd) {
+    const dia = !!fd.get('dia'), ini = fd.get('inicio'), fim = fd.get('fim');
+    if (!dia && (!ini || !fim)) { toast('Informe início e fim, ou marque dia inteiro.'); return; }
+    if (!dia && tm(fim) <= tm(ini)) { toast('O fim precisa ser depois do início.'); return; }
+    mudar(s => { s.compromissos.push({ id: uid(), data: f.dataset.d, titulo: fd.get('titulo').trim(), tipo: fd.get('tipo') || 'Pessoal', inicio: dia ? '' : ini, fim: dia ? '' : fim, diaInteiro: dia }); });
+    toast('Compromisso salvo. O plano foi ajustado.');
+  },
+  extra(f, fd) { const m = Math.round(num(fd.get('min'))); if (m <= 0) return; mudar(s => { s.autorizacoes[f.dataset.d] = (s.autorizacoes[f.dataset.d] || 0) + m; }); toast(`+${dur(m)} autorizados.`); },
+  fase(f, fd) { const ini = fd.get('inicio'), fim = fd.get('fim'); if (fim < ini) { toast('O fim precisa ser depois do início.'); return; } mudar(s => { s.fases.push({ id: uid(), nome: fd.get('nome').trim(), inicio: ini, fim, desc: fd.get('desc').trim() }); }); },
+  passo(f, fd) { mudar(s => { s.rotina.passos.push({ t: fd.get('p').trim(), min: Math.round(num(fd.get('min'))) || '' }); }); },
+  data(f, fd) { const e = S.editais.find(x => x.id === UI.editalAberto); mudar(() => { e.datas = e.datas || []; e.datas.push({ id: uid(), rotulo: fd.get('rotulo').trim(), data: fd.get('data'), status: fd.get('status') }); }); },
+  topico(f, fd) { const m = acharMat(f.dataset.id).m; mudar(() => { m.topicos.push({ id: uid(), titulo: fd.get('t').trim(), estado: 0, estudadoEm: null }); }); },
+  perfil(f, fd) { mudar(s => { for (const k of ['nome', 'concursos', 'banca', 'trabalho', 'horasDia']) s.perfil[k] = String(fd.get(k) || '').trim(); }); toast('Perfil salvo.'); },
+  erro(f, fd) {
+    const g = k => String(fd.get(k) || '').trim();
+    const e = { id: uid(), data: g('data') || D.today(), materiaId: g('materiaId'), topicoId: g('topicoId'), item: g('item'), enunciado: g('enunciado'), pensei: g('pensei'), certo: g('certo'), fonte: g('fonte'), caixa: g('caixa') || 'naosabia' };
+    if (e.caixa === 'banca') { e.truque = g('truque'); e.palavra = g('palavra'); }
+    mudar(s => { s.erros.push(e); if (fd.get('card')) s.cards.push(cardDeErro(e)); });
+    toast('Erro registrado.');
+  },
+  card(f, fd) { const g = k => String(fd.get(k) || '').trim(); mudar(s => { s.cards.push({ id: uid(), frente: g('frente'), verso: g('verso'), fonte: g('fonte'), armadilha: g('armadilha'), tipo: g('tipo') || 'pergunta', materiaId: g('materiaId'), criadoEm: D.today(), exportadoEm: null }); }); toast('Card guardado.'); },
+  sessao(f, fd) {
+    const E = UI.est, hoje = D.today();
+    const minutos = Math.round(num(fd.get('minutos'))), q = Math.round(num(fd.get('questoes'))), a = Math.round(num(fd.get('acertos'))), br = Math.round(num(fd.get('branco')));
+    if (minutos <= 0) { toast('Informe os minutos estudados.'); return; }
+    if (a + br > q) { toast('Acertos e em branco não podem passar do número de questões.'); return; }
+    let materiaId = '', topicoId = '', editalId = '', revId = null;
+    if (E.sel === 'outro') {
+      materiaId = $('#estMat')?.value || ''; topicoId = $('#estTop')?.value || '';
+      if (!materiaId) { toast('Escolha a matéria.'); return; }
+      editalId = ativo()?.id || '';
+    } else if (E.sel.startsWith('r:')) {
+      revId = E.sel.slice(2); const r = S.revisoes.find(x => x.id === revId); if (r) { materiaId = r.materiaId; topicoId = r.topicoId; editalId = r.editalId; }
+    } else {
+      topicoId = E.sel.slice(2); const fnd = achar(topicoId); if (fnd) { materiaId = fnd.m.id; editalId = fnd.e.id; }
+    }
+    mudar(s => {
+      s.sessoes.push({ id: uid(), data: hoje, minutos, questoes: q, acertos: a, branco: br, obs: (fd.get('obs') || '').trim(), materiaId, topicoId, editalId, tipo: revId ? 'revisao' : 'estudo' });
+      if (revId) concluirRevisao(revId, hoje);
+      else if (topicoId && fd.get('estudado')) { const fnd = achar(topicoId); if (fnd && !(fnd.t.estado > 0)) definirEstado(topicoId, 1, hoje); }
+      s.timer = null;
+    }, { semRender: true });
+    UI.est = { sel: null, passos: {} };
+    toast('Sessão registrada.');
+    location.hash = '#inicio'; render();
+  },
+};
+function cardDeErro(e) {
+  const frente = e.enunciado || (e.item ? e.item + ': ' : '') + 'o que é certo? (eu pensei: ' + e.pensei + ')';
+  return { id: uid(), frente, verso: e.certo, fonte: e.fonte || '', armadilha: e.caixa === 'banca' ? [e.truque, e.palavra].filter(Boolean).join(': ') : '', tipo: 'pergunta', materiaId: e.materiaId || '', origem: 'erro', criadoEm: D.today(), exportadoEm: null };
+}
+async function copiar(txt) {
+  try { await navigator.clipboard.writeText(txt); return true; } catch (e) { return false; }
+}
+const ICS = {
+  parse(txt) {
+    const linhas = String(txt).replace(/\r?\n[ \t]/g, '').split(/\r?\n/);
+    const evs = []; let cur = null;
+    for (const l of linhas) {
+      if (l === 'BEGIN:VEVENT') cur = {};
+      else if (l === 'END:VEVENT') { if (cur) evs.push(cur); cur = null; }
+      else if (cur) { const i = l.indexOf(':'); if (i < 0) continue; const k = l.slice(0, i).split(';')[0].toUpperCase(); if (!(k in cur)) cur[k] = l.slice(i + 1); }
+    }
+    return evs;
+  },
+  dt(v) {
+    if (!v) return null; v = v.trim();
+    if (/^\d{8}$/.test(v)) return { dia: true, d: new Date(+v.slice(0, 4), +v.slice(4, 6) - 1, +v.slice(6, 8)) };
+    const m = v.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})?(Z)?$/); if (!m) return null;
+    return { dia: false, d: m[7] ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5])) : new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]) };
+  },
+  texto: s => String(s || '').replace(/\\n/gi, ' ').replace(/\\([,;\\])/g, '$1').trim(),
+  ocorrencias(ev, ini, fim) {
+    const st = this.dt(ev.DTSTART); if (!st) return [];
+    let en = this.dt(ev.DTEND);
+    const durMs = en ? en.d - st.d : (st.dia ? 864e5 : 36e5);
+    const out = [];
+    const rr = ev.RRULE ? Object.fromEntries(ev.RRULE.split(';').map(p => p.split('='))) : null;
+    const push = d => { const e = new Date(d.getTime() + durMs); if (e > ini && d < fim) out.push({ s: d, e }); };
+    if (!rr) { push(st.d); return out.map(o => ({ ...o, dia: st.dia })); }
+    const freq = rr.FREQ, step = +(rr.INTERVAL || 1), count = rr.COUNT ? +rr.COUNT : Infinity;
+    const until = rr.UNTIL ? (this.dt(rr.UNTIL) || {}).d : null;
+    const BY = { SU: 0, MO: 1, TU: 2, WE: 3, TH: 4, FR: 5, SA: 6 };
+    const byday = rr.BYDAY ? rr.BYDAY.split(',').map(x => BY[x.slice(-2)]).filter(x => x !== undefined) : null;
+    let n = 0, d = new Date(st.d), guard = 0;
+    while (n < count && guard++ < 3000) {
+      if (until && d > until) break; if (d >= fim) break;
+      if (freq === 'WEEKLY' && byday) {
+        const semIni = new Date(d); semIni.setDate(d.getDate() - d.getDay());
+        for (const wd of byday.slice().sort()) { const x = new Date(semIni); x.setDate(semIni.getDate() + wd); x.setHours(st.d.getHours(), st.d.getMinutes()); if (x < st.d || (until && x > until) || n >= count) continue; n++; push(x); }
+        d.setDate(d.getDate() + 7 * step); continue;
+      }
+      n++; push(new Date(d));
+      if (freq === 'DAILY') d.setDate(d.getDate() + step); else if (freq === 'WEEKLY') d.setDate(d.getDate() + 7 * step); else if (freq === 'MONTHLY') d.setMonth(d.getMonth() + step); else if (freq === 'YEARLY') d.setFullYear(d.getFullYear() + step); else break;
+    }
+    return out.map(o => ({ ...o, dia: st.dia }));
+  },
+  paraCompromissos(txt, hoje) {
+    const ini = D.parse(hoje), fim = D.parse(D.add(hoje, 366));
+    const out = [];
+    for (const ev of this.parse(txt)) {
+      if ((ev.STATUS || '').toUpperCase() === 'CANCELLED') continue;
+      const titulo = this.texto(ev.SUMMARY) || 'Compromisso';
+      for (const o of this.ocorrencias(ev, ini, fim)) {
+        if (o.dia) {
+          for (let d = new Date(o.s); d < o.e; d.setDate(d.getDate() + 1)) { const ds = D.fmt(d); if (ds >= hoje) out.push({ data: ds, titulo, inicio: '', fim: '', diaInteiro: false, nota: true }); }
+          continue;
+        }
+        let a = new Date(o.s);
+        while (a < o.e) {
+          const meia = new Date(a.getFullYear(), a.getMonth(), a.getDate() + 1);
+          const b = o.e < meia ? o.e : meia;
+          const ds = D.fmt(a);
+          const fimMin = b.getTime() === meia.getTime() ? 1439 : b.getHours() * 60 + b.getMinutes();
+          if (ds >= hoje && fimMin > a.getHours() * 60 + a.getMinutes()) out.push({ data: ds, titulo, inicio: hm(a.getHours() * 60 + a.getMinutes()), fim: hm(fimMin), diaInteiro: false });
+          a = meia;
+        }
+      }
+    }
+    return out.map(c => ({ id: uid(), tipo: 'Agenda', origem: 'ics', ...c }));
+  },
+};
+async function importarIcsArquivo(file) {
+  const txt = await file.text();
+  if (!/BEGIN:VCALENDAR/.test(txt)) { toast('Arquivo inválido: esperado um .ics de calendário.'); return; }
+  const cs = ICS.paraCompromissos(txt, D.today());
+  const ja = S.compromissos.filter(c => c.origem === 'ics').length;
+  if (!await confirmar('Importar agenda?', `${cs.length} compromissos encontrados entre hoje e os próximos 12 meses.${ja ? ` Os ${ja} importados antes serão substituídos.` : ''} Eventos de dia inteiro entram como aviso e não bloqueiam o estudo; você pode bloquear o dia se precisar.`, 'Importar')) return;
+  mudar(s => { s.compromissos = s.compromissos.filter(c => c.origem !== 'ics').concat(cs); });
+  toast('Agenda importada. O plano foi ajustado.');
+}
+function baixar(conteudo, nome, tipo) {
+  const url = URL.createObjectURL(new Blob([conteudo], { type: tipo }));
+  const a = document.createElement('a'); a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+async function restaurarArquivo(file) {
+  let obj;
+  try { obj = JSON.parse(await file.text()); } catch (e) { toast('Arquivo inválido: não é um backup JSON.'); return; }
+  const dados = obj && obj.app === 'guia-estudos' ? obj.dados : null;
+  if (!dados || !Array.isArray(dados.editais) || !Array.isArray(dados.sessoes)) { toast('Este arquivo não é um backup desta plataforma.'); return; }
+  const resumo = `${dados.editais.length} edital(is), ${dados.sessoes.length} sessão(ões), ${(dados.erros || []).length} erro(s), ${(dados.cards || []).length} card(s). Gerado em ${obj.exportadoEm ? D.br(obj.exportadoEm.slice(0, 10)) : 'data desconhecida'}.`;
+  if (!await confirmar('Restaurar este backup?', `${resumo}<br><br>Os dados atuais serão substituídos. Uma cópia deles fica guardada para você desfazer.`, 'Restaurar')) return;
+  localStorage.setItem(KEY + '-anterior', JSON.stringify(S));
+  S = normalizar(dados); salvar(); UI.editalAberto = null; render();
+  toast('Backup restaurado.');
+}
+
+/* Eventos */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]'); if (!el) return;
+  const fn = A[el.dataset.a]; if (!fn) return;
+  if (el.tagName === 'A' && el.dataset.a !== 'estudarRev' || el.tagName === 'BUTTON' || el.dataset.a === 'fecharModalFora' || el.dataset.a === 'abrirMais') e.preventDefault();
+  if (el.dataset.a === 'fecharModalFora' && e.target !== el) return;
+  fn(el, e);
+});
+document.addEventListener('change', e => { const el = e.target.closest('[data-c]'); if (el && C[el.dataset.c]) C[el.dataset.c](el, e); });
+document.addEventListener('input', e => { const el = e.target.closest('[data-i2]'); if (el && I2[el.dataset.i2]) I2[el.dataset.i2](el, e); });
+document.addEventListener('submit', e => { const f = e.target; if (f.dataset.f && F[f.dataset.f]) { e.preventDefault(); F[f.dataset.f](f, new FormData(f)); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { fecharModal(); $('#sheet').innerHTML = ''; } });
+$('#fileIcs').addEventListener('change', e => { const f = e.target.files[0]; if (f) importarIcsArquivo(f); });
+$('#fileRestore').addEventListener('change', e => { const f = e.target.files[0]; if (f) restaurarArquivo(f); });
+window.addEventListener('hashchange', () => { $('#sheet').innerHTML = ''; if (rota() !== 'editais') { UI.imp = null; } render(); scrollTo(0, 0); });
+window.addEventListener('storage', e => { if (e.key === KEY) { carregar(); render(); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { verificarDiaPerdido(); render(); } });
+
+/* Início */
+carregar();
+verificarDiaPerdido();
+render();
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+window.App = { Planner, Importer, ICS, D, Iv, comparar, compatTopicos, get S() { return S; }, set S(v) { S = v; }, salvar, render, definirEstado, concluirRevisao, verificarDiaPerdido, plano, normalizar, novoEstado };
+</script>
+</body>
+</html>
